@@ -1,0 +1,13 @@
+# Private: survey microdata, firm deliverables (codebook, preliminary report), and anything at respondent level
+Survey/
+*.dta
+*.rds
+Analysis/dashboard.html
+Analysis/dashboard_data.json
+# Private: working documents (pre-analysis plan draft, design memos, research notes)
+*.docx
+Session Materials/
+# Regenerable logs, local tooling, Office lock files
+Analysis/log*.txt
+.claude/
+~$*

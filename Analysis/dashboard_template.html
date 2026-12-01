@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Strategy, solidarity, or neither? Kurdish attitudes toward Israelis and Palestinians</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{
+  --page:#f4f4f1;--surface:#fcfcfb;--surface2:#f0efeb;--ink:#14140f;--ink2:#4d4c47;--muted:#85837c;
+  --grid:#e4e3dc;--axis:#c3c2b7;--border:#d6d5cc;--shadow:rgba(20,20,15,.08);
+  --accent:#2a78d6;--accent-ink:#fff;
+  --c-ctrl:#8a8880;--c-strat:#2a78d6;--c-relig:#eb6834;--c-suff:#1baf7a;
+  --p2:#b87500;--p1:#e8b64a;--mid:#d6d4cb;--i1:#a99fe3;--i2:#4a3aa7;--dk:#b9b8ae;--na:#e6e5de;
+  --ok:#0c7a3d;--warn:#a15c00;--bad:#b42323;
+  --seq1:#cde2fb;--seq2:#9ec5f4;--seq3:#5598e7;--seq4:#2a78d6;--seq5:#184f95;
+  --heat0:#f0efeb;--heat1:#f6d8c8;--heat2:#eb6834;
+  --a2:#184f95;--a1:#6da7ec;--g1:#eaa57f;--g2:#c24d1f;--p0:#f1d58d;--p00:#e8e1ca;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --page:#0d0d0c;--surface:#1a1a19;--surface2:#222221;--ink:#f2f1ea;--ink2:#c3c2b7;--muted:#898781;
+  --grid:#2c2c2a;--axis:#3d3d3a;--border:#34342f;--shadow:rgba(0,0,0,.5);
+  --accent:#3987e5;--c-ctrl:#898781;--c-strat:#3987e5;--c-relig:#d95926;--c-suff:#199e70;
+  --p2:#e0a02a;--p1:#a8741a;--mid:#3d3d3a;--i1:#7c70d4;--i2:#9085e9;--dk:#55544e;--na:#2c2c2a;
+  --ok:#3fbf73;--warn:#e0a02a;--bad:#ef6a6a;
+  --seq1:#184f95;--seq2:#256abf;--seq3:#3987e5;--seq4:#6da7ec;--seq5:#b7d3f6;
+  --heat0:#222221;--heat1:#4b3023;--heat2:#d95926;
+  --a2:#4f94e8;--a1:#2b5f9e;--g1:#a8603a;--g2:#e0763f;--p0:#7a5a12;--p00:#4a4637;
+}}
+:root[data-theme=dark]{
+  --page:#0d0d0c;--surface:#1a1a19;--surface2:#222221;--ink:#f2f1ea;--ink2:#c3c2b7;--muted:#898781;
+  --grid:#2c2c2a;--axis:#3d3d3a;--border:#34342f;--shadow:rgba(0,0,0,.5);
+  --accent:#3987e5;--c-ctrl:#898781;--c-strat:#3987e5;--c-relig:#d95926;--c-suff:#199e70;
+  --p2:#e0a02a;--p1:#a8741a;--mid:#3d3d3a;--i1:#7c70d4;--i2:#9085e9;--dk:#55544e;--na:#2c2c2a;
+  --ok:#3fbf73;--warn:#e0a02a;--bad:#ef6a6a;
+  --seq1:#184f95;--seq2:#256abf;--seq3:#3987e5;--seq4:#6da7ec;--seq5:#b7d3f6;
+  --heat0:#222221;--heat1:#4b3023;--heat2:#d95926;
+  --a2:#4f94e8;--a1:#2b5f9e;--g1:#a8603a;--g2:#e0763f;--p0:#7a5a12;--p00:#4a4637;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.55}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;font-weight:normal}
+.hdr{background:var(--surface);border-bottom:1px solid var(--border);padding:14px 22px 0;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px var(--shadow)}
+.hdr-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:10px}
+.hdr-title{font-family:Georgia,serif;font-size:18px;line-height:1.3;max-width:70ch}
+.hdr-sub{font-size:11.5px;color:var(--ink2);margin-top:3px}
+.thm-btn{background:var(--surface2);border:1px solid var(--border);border-radius:3px;color:var(--ink2);cursor:pointer;font-size:11px;padding:4px 9px;flex-shrink:0}
+.nav{display:flex;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.ntab{background:none;border:none;border-bottom:2px solid transparent;color:var(--ink2);cursor:pointer;font-size:11px;font-weight:600;letter-spacing:.05em;padding:8px 13px;text-transform:uppercase;white-space:nowrap}
+.ntab:hover{color:var(--ink)}
+.ntab.on{border-bottom-color:var(--accent);color:var(--accent)}
+.ntab:focus-visible,.pill:focus-visible,.thm-btn:focus-visible,select:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{padding:22px 22px 40vh;max-width:1040px}
+.panel{display:none}.panel.on{display:block}
+section{margin-bottom:44px;scroll-margin-top:130px}
+.sh{font-size:20px;border-bottom:1px solid var(--border);padding-bottom:7px;margin-bottom:14px;line-height:1.3}
+.sh small{display:block;font-family:system-ui,sans-serif;font-size:12px;color:var(--ink2);margin-top:3px}
+.sh2{font-size:15px;color:var(--ink);margin:22px 0 8px}
+.lead{font-size:15px;line-height:1.6;max-width:72ch;margin-bottom:14px}
+.lead b,.txt b{font-weight:650}
+.txt{font-size:13px;line-height:1.6;max-width:78ch;margin-bottom:10px;color:var(--ink)}
+.note{font-size:11.5px;color:var(--ink2);margin-top:8px;line-height:1.5;max-width:84ch}
+.note.warn{color:var(--warn)}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 18px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:13px 15px}
+.stat-v{font-family:Georgia,serif;font-size:28px;font-variant-numeric:tabular-nums;line-height:1.05}
+.stat-l{font-size:11.5px;color:var(--ink2);margin-top:5px;line-height:1.4}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:15px;overflow-x:auto}
+.card+.card{margin-top:12px}
+.card h4{font-size:14px;margin-bottom:2px}
+.card .sub{font-size:11.5px;color:var(--ink2);margin-bottom:10px}
+.ctrls{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+.ctrl{display:flex;flex-direction:column;gap:4px}
+.clbl{font-size:10px;color:var(--ink2);text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+.pills{display:flex;gap:5px;flex-wrap:wrap}
+.pill{background:var(--surface2);border:1px solid var(--border);border-radius:3px;color:var(--ink2);cursor:pointer;font-size:12px;padding:4px 10px}
+.pill:hover{color:var(--ink);border-color:var(--muted)}
+.pill.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+select{background:var(--surface2);border:1px solid var(--border);border-radius:3px;color:var(--ink);font-size:12.5px;padding:5px 8px;max-width:100%}
+.lgd{display:flex;gap:6px 16px;flex-wrap:wrap;margin:2px 0 10px}
+.li{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink2)}
+.sw{width:11px;height:11px;border-radius:2px;flex-shrink:0}
+.sw.dot{border-radius:50%}
+.howto{background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:12px 16px;margin-bottom:16px}
+.howto-t{font-size:10px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.howto ul{list-style:none;display:grid;gap:5px;font-size:12.5px;line-height:1.5;max-width:84ch}
+.findings{display:grid;gap:12px;margin-top:6px}
+.finding{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:4px;padding:13px 16px}
+.finding h4{font-size:15px;margin-bottom:5px;line-height:1.35}
+.finding p{font-size:13px;line-height:1.6;max-width:80ch;margin-top:5px}
+.finding .go{font-size:11.5px;margin-top:7px}
+.finding .go a{color:var(--accent);cursor:pointer;text-decoration:underline}
+.tbl{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+.tbl th{text-align:left;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);border-bottom:1px solid var(--border);padding:5px 8px;vertical-align:bottom}
+.tbl td{padding:5px 8px;border-bottom:1px solid var(--grid);vertical-align:top}
+.tbl .num{text-align:right;white-space:nowrap}
+.tbl tr.grp td{background:var(--surface2);font-weight:650;font-size:11px;color:var(--ink2)}
+.tbl .hi{font-weight:650}
+.tbl .ci{color:var(--muted);font-size:11px}
+.chip{display:inline-block;border-radius:10px;font-size:10.5px;font-weight:650;padding:2px 9px;white-space:nowrap}
+.chip.Supported{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.chip.Opposite{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.chip.Suggestive{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.chip.Association{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
+.chip.Notdetected{background:var(--surface2);color:var(--ink2);border:1px solid var(--border)}
+.chip.pre{background:var(--surface2);color:var(--ink2)}
+.chip.post{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.arms{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.arm{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--muted);border-radius:4px;padding:12px 14px}
+.arm h4{font-size:14px;margin-bottom:2px}
+.arm .n{font-size:11px;color:var(--ink2);margin-bottom:6px}
+.arm blockquote{font-size:12.5px;line-height:1.55;font-style:italic;color:var(--ink)}
+svg text{font-family:system-ui,sans-serif;fill:var(--ink2)}
+svg .t-ink{fill:var(--ink)}
+.heat{border-collapse:separate;border-spacing:2px;font-size:11px;font-variant-numeric:tabular-nums}
+.heat th{font-size:10px;font-weight:600;color:var(--ink2);padding:3px 4px;text-align:center;vertical-align:bottom}
+.heat th.rl{text-align:left;white-space:nowrap}
+.heat td{text-align:center;padding:5px 6px;min-width:58px;border-radius:2px;background:var(--heat0);color:var(--ink2)}
+.heat td.rl{text-align:left;background:none;color:var(--ink);padding-right:12px;white-space:nowrap;cursor:pointer}
+.heat td.rl:hover{text-decoration:underline}
+.heat td.na{color:var(--muted)}
+.heat td.m{background:var(--heat1);color:var(--ink)}
+.heat td.s{background:var(--heat2);color:#fff;font-weight:700}
+.heat tr.sel td.rl{font-weight:700;color:var(--accent)}
+.ttip{position:fixed;background:var(--ink);color:var(--page);border-radius:4px;box-shadow:0 4px 16px var(--shadow);font-size:12px;line-height:1.5;padding:8px 11px;pointer-events:none;z-index:999;display:none;max-width:300px}
+details{margin-top:8px}
+summary{font-size:11.5px;color:var(--ink2);cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.scroll-y{max-height:620px;overflow-y:auto}
+.verdict-box{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--c-relig);border-radius:4px;padding:14px 18px;margin-bottom:12px}
+.verdict-box h4{font-size:15px;margin-bottom:6px}
+.verdict-box p,.verdict-box li{font-size:13px;line-height:1.6;max-width:82ch}
+.verdict-box ul{margin:6px 0 0 18px}
+.btn{background:var(--surface2);border:1px solid var(--border);border-radius:3px;color:var(--ink2);cursor:pointer;font-size:11.5px;padding:4px 10px}
+.btn:hover{color:var(--ink)}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;background:var(--surface2);padding:1px 4px;border-radius:2px}
+@media(max-width:760px){.two{grid-template-columns:1fr}main{padding:16px}.hdr{padding:12px 16px 0}}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="hdr-top">
+    <div>
+      <div class="hdr-title">Strategy, solidarity, or neither? Kurdish attitudes toward Israelis and Palestinians</div>
+      <div class="hdr-sub" id="hsub"></div>
+    </div>
+    <button class="thm-btn" id="thm" aria-label="Toggle light or dark theme">☀ / ☾</button>
+  </div>
+  <nav class="nav" id="nav" aria-label="Sections"></nav>
+</div>
+<main>
+  <div class="panel" id="p-story"></div>
+  <div class="panel" id="p-stand"></div>
+  <div class="panel" id="p-cor"></div>
+  <div class="panel" id="p-exp"></div>
+  <div class="panel" id="p-het"></div>
+  <div class="panel" id="p-verdict"></div>
+  <div class="panel" id="p-explore"></div>
+  <div class="panel" id="p-method"></div>
+</main>
+<div class="ttip" id="ttip"></div>
+<script>
+// <<DATA
+const DATA = null;
+// DATA>>
+</script>
+<script>
+/* ============================ utilities ============================ */
+const NS = 'http://www.w3.org/2000/svg';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+function S(tag, attrs = {}, kids = []) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+  (Array.isArray(kids) ? kids : [kids]).forEach(c => { if (c == null) return; e.appendChild(typeof c === 'object' ? c : document.createTextNode(String(c))); });
+  return e;
+}
+function H(tag, attrs = {}, kids = []) {
+  const e = document.createElement(tag);
+  for (const k in attrs) { if (attrs[k] == null) continue; if (k === 'html') e.innerHTML = attrs[k]; else if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); }
+  (Array.isArray(kids) ? kids : [kids]).forEach(c => { if (c == null) return; e.appendChild(typeof c === 'object' ? c : document.createTextNode(String(c))); });
+  return e;
+}
+const MINUS = '−';
+const fmt = (x, k = 2) => (x == null || isNaN(x)) ? '–' : (+x).toFixed(k);
+const sgn = (x, k = 2) => (x == null || isNaN(x)) ? '–' : (x < 0 ? MINUS : '+') + Math.abs(x).toFixed(k);
+const pf = p => p == null || isNaN(p) ? '–' : p < 0.001 ? '<.001' : (p < 0.1 ? p.toFixed(3) : p.toFixed(2)).replace(/^0/, '');
+const pe = p => p == null || isNaN(p) ? 'p = –' : p < 0.001 ? 'p < .001' : 'p = ' + pf(p);
+const qe = q => q == null || isNaN(q) ? 'q = –' : q < 0.001 ? 'q < .001' : 'q = ' + pf(q);
+const pc = (x, k = 0) => (x == null || isNaN(x)) ? '–' : (+x).toFixed(k) + '%';
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const sum = a => a.reduce((s, v) => s + v, 0);
+
+/* text colour chosen from the resolved fill (works in light and dark) */
+const _tc={};
+function textOn(c){ const k=c+document.documentElement.getAttribute('data-theme')+(matchMedia('(prefers-color-scheme: dark)').matches?'d':'l'); if(_tc[k]) return _tc[k];
+  const e=document.createElement('div'); e.style.background=c; e.style.display='none'; document.body.appendChild(e); const rgb=getComputedStyle(e).backgroundColor; e.remove();
+  const m=rgb.match(/[d.]+/g)||[255,255,255]; const L=(0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255; return _tc[k]=(L<0.55?'#fff':'#14140f'); }
+/* tooltips */
+const TT = $('#ttip');
+function tip(el, html) {
+  el.addEventListener('mouseenter', e => { TT.innerHTML = typeof html === 'function' ? html() : html; TT.style.display = 'block'; });
+  el.addEventListener('mousemove', e => { const w = TT.offsetWidth, h = TT.offsetHeight; let x = e.clientX + 14, y = e.clientY + 14; if (x + w > innerWidth - 8) x = e.clientX - w - 14; if (y + h > innerHeight - 8) y = e.clientY - h - 14; TT.style.left = x + 'px'; TT.style.top = y + 'px'; });
+  el.addEventListener('mouseleave', () => { TT.style.display = 'none'; });
+}
+function niceTicks(a, b, n = 5) {
+  const span = b - a; if (!(span > 0)) return [a];
+  const raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw))), norm = raw / mag;
+  const step = (norm < 1.5 ? 1 : norm < 3 ? 2 : norm < 7 ? 5 : 10) * mag; const t = [];
+  for (let v = Math.ceil(a / step - 1e-9) * step; v <= b + 1e-9; v += step) t.push(+v.toFixed(10)); return t;
+}
+const fitW = (host, min = 480) => Math.max(min, (host.clientWidth || host.parentElement?.clientWidth || 900) - 2);
+
+/* names and colours */
+const ARMS = ['Control', 'Strategic', 'Religious', 'Suffering'];
+const TREATED = ['Strategic', 'Religious', 'Suffering'];
+const ARMC = { Control: 'var(--c-ctrl)', Strategic: 'var(--c-strat)', Religious: 'var(--c-relig)', Suffering: 'var(--c-suff)' };
+const ARMLAB = Object.fromEntries(DATA.meta.arms.map(a => [a.key, a.label]));
+const OUT = Object.fromEntries(DATA.meta.outcomes.map(o => [o.key, o]));
+const MODS = Object.fromEntries(DATA.meta.mods.map(m => [m.key, m]));
+const EXM = Object.fromEntries(DATA.meta.explorer_mods.map(m => [m.key, m]));
+const R = DATA.resp, N = DATA.meta.n;
+const eff = (y, arm, model = 'no') => DATA.exper.effects.find(r => r.y === y && r.arm === arm && r.model === model);
+const POL5 = ['var(--p2)', 'var(--p1)', 'var(--mid)', 'var(--i1)', 'var(--i2)'];
+const SEQ5 = ['var(--seq1)', 'var(--seq2)', 'var(--seq3)', 'var(--seq4)', 'var(--seq5)'];
+const DKC = ['var(--dk)', 'var(--na)'];
+
+/* ============================ charts ============================ */
+// Forest / dot-and-whisker. rows: {head:'text'} or {label, sub, est, lo, hi, color, fill:'full'|'light'|'hollow', tip, right}
+function forest(host, rows, o = {}) {
+  host.innerHTML = '';
+  const W = fitW(host, 560), labelW = o.labelW || 220, rightW = o.rightW === 0 ? 0 : (o.rightW || 150), rowH = o.rowH || 24, top = 8, bot = 34;
+  const x0 = labelW, x1 = W - rightW - 10;
+  const vals = rows.filter(r => !r.head).flatMap(r => [r.lo, r.hi, r.est]).filter(v => v != null && isFinite(v));
+  let a = Math.min(...vals, 0, ...(o.band ? [-o.band] : [])), b = Math.max(...vals, 0, ...(o.band ? [o.band] : []));
+  const pad = (b - a) * 0.06 || 0.1; a -= pad; b += pad; if (o.xmin != null) a = o.xmin; if (o.xmax != null) b = o.xmax;
+  const sx = v => x0 + (v - a) / (b - a) * (x1 - x0);
+  const H_ = top + rows.length * rowH + bot;
+  const svg = S('svg', { width: W, height: H_, viewBox: `0 0 ${W} ${H_}`, role: 'img', 'aria-label': o.aria || 'Estimates with 95% confidence intervals' });
+  niceTicks(a, b, Math.max(3, Math.round((x1 - x0) / 90))).forEach(t => {
+    svg.appendChild(S('line', { x1: sx(t), x2: sx(t), y1: top, y2: H_ - bot, style: 'stroke:var(--grid);stroke-width:1' }));
+    svg.appendChild(S('text', { x: sx(t), y: H_ - bot + 15, 'text-anchor': 'middle', 'font-size': 10.5 }, (o.tickFmt ? o.tickFmt(t) : (Math.abs(t) < 1e-9 ? '0' : String(+t.toFixed(3))).replace('-', MINUS))));
+  });
+  if (o.band) svg.appendChild(S('rect', { x: sx(-o.band), width: sx(o.band) - sx(-o.band), y: top, height: rows.length * rowH, style: 'fill:var(--accent);opacity:.07' }));
+  if (0 > a && 0 < b) svg.appendChild(S('line', { x1: sx(0), x2: sx(0), y1: top, y2: H_ - bot, style: 'stroke:var(--muted);stroke-width:1.2' }));
+  if (o.xlabel) svg.appendChild(S('text', { x: (x0 + x1) / 2, y: H_ - 4, 'text-anchor': 'middle', 'font-size': 11 }, o.xlabel));
+  rows.forEach((r, i) => {
+    const y = top + i * rowH + rowH / 2;
+    if (r.sub) { svg.appendChild(S('text', { x: 8, y: y + 4, 'font-size': 10.5, style: 'font-style:italic' }, r.sub)); return; }
+    if (r.head) { svg.appendChild(S('rect', { x: 0, y: top + i * rowH + 1, width: W, height: rowH - 2, style: 'fill:var(--surface2)' })); svg.appendChild(S('text', { x: 6, y: y + 4, 'font-size': 11.5, 'font-weight': 700, class: 't-ink' }, r.head)); return; }
+    const g = S('g', {});
+    g.appendChild(S('text', { x: labelW - 10, y: y + 4, 'text-anchor': 'end', 'font-size': 11.5, class: 't-ink' }, r.label.length > (o.maxLabel || 56) ? r.label.slice(0, (o.maxLabel || 56) - 1) + '…' : r.label));
+    if (r.est != null && isFinite(r.est)) {
+      const c = r.color || 'var(--accent)';
+      g.appendChild(S('line', { x1: sx(Math.max(a, r.lo)), x2: sx(Math.min(b, r.hi)), y1: y, y2: y, style: `stroke:${c};stroke-width:2;stroke-linecap:round` }));
+      const f = r.fill || 'full';
+      g.appendChild(S('circle', { cx: sx(r.est), cy: y, r: 4.6, style: `fill:${f === 'hollow' ? 'var(--surface)' : c};fill-opacity:${f === 'light' ? .5 : 1};stroke:${c};stroke-width:${f === 'hollow' ? 2 : 1.2}` }));
+      if (rightW) g.appendChild(S('text', { x: W - rightW + 2, y: y + 4, 'font-size': 11 }, r.right != null ? r.right : `${o.valFmt ? o.valFmt(r.est) : sgn(r.est)} [${o.valFmt ? o.valFmt(r.lo) : sgn(r.lo)}, ${o.valFmt ? o.valFmt(r.hi) : sgn(r.hi)}]`));
+    } else if (rightW && r.right) g.appendChild(S('text', { x: W - rightW + 2, y: y + 4, 'font-size': 11 }, r.right));
+    const hit = S('rect', { x: 0, y: top + i * rowH, width: W, height: rowH, style: 'fill:transparent' }); g.appendChild(hit);
+    if (r.tip) tip(hit, r.tip);
+    svg.appendChild(g);
+  });
+  host.appendChild(svg);
+}
+
+// 100% stacked horizontal bars. rows: {label, n, pct:[...]}
+function stack(host, rows, levels, colors, o = {}) {
+  host.innerHTML = '';
+  const lg = H('div', { class: 'lgd' }); levels.forEach((l, i) => lg.appendChild(H('div', { class: 'li' }, [H('span', { class: 'sw', style: `background:${colors[i]}` }), l]))); host.appendChild(lg);
+  const W = fitW(host, 520), labelW = o.labelW || 150, barH = o.barH || 24, gap = 8, H_ = rows.length * (barH + gap) + 4, x0 = labelW + 6, x1 = W - (o.rightW || 52);
+  const svg = S('svg', { width: W, height: H_, viewBox: `0 0 ${W} ${H_}`, role: 'img', 'aria-label': o.aria || 'Distribution of responses' });
+  rows.forEach((r, i) => {
+    const y = i * (barH + gap) + 2; svg.appendChild(S('text', { x: labelW, y: y + barH / 2 + 4, 'text-anchor': 'end', 'font-size': 11.5, class: 't-ink' }, r.label.length > 26 ? r.label.slice(0, 25) + '…' : r.label));
+    const tot = sum(r.pct) || 100; let x = x0;
+    r.pct.forEach((p, j) => {
+      const w = Math.max(0, (p / tot) * (x1 - x0)); if (w <= 0) return;
+      const seg = S('rect', { x: x, y, width: Math.max(0, w - 2), height: barH, rx: 2, style: `fill:${colors[j]}` });
+      tip(seg, `<b>${esc(r.label)}</b><br>${esc(levels[j])}: ${p.toFixed(1)}%${r.n ? '<br>n = ' + r.n : ''}`); svg.appendChild(seg);
+      if (w > 30) svg.appendChild(S('text', { x: x + (w - 2) / 2, y: y + barH / 2 + 4, 'text-anchor': 'middle', 'font-size': 10.5, style: `fill:${textOn(colors[j])};font-weight:600` }, Math.round(p)));
+      x += w;
+    });
+    if (r.n) svg.appendChild(S('text', { x: x1 + 8, y: y + barH / 2 + 4, 'font-size': 10.5 }, 'n=' + r.n));
+  });
+  host.appendChild(svg);
+}
+
+// horizontal bars with CI whiskers. items: {label, m, lo, hi, n, color, sub}
+function bars(host, items, o = {}) {
+  host.innerHTML = '';
+  const W = fitW(host, 520), labelW = o.labelW || 210, rowH = o.rowH || 26, top = 6, bot = 30, x0 = labelW + 6, x1 = W - (o.rightW || 90);
+  const vals = items.flatMap(i => [i.m, i.lo, i.hi]).filter(v => v != null && isFinite(v));
+  let a = o.min != null ? o.min : Math.min(0, ...vals), b = o.max != null ? o.max : Math.max(...vals, 0.0001); const pad = (b - a) * 0.04; if (o.max == null) b += pad; if (o.min == null && a < 0) a -= pad;
+  const sx = v => x0 + (v - a) / (b - a) * (x1 - x0), H_ = top + items.length * rowH + bot;
+  const svg = S('svg', { width: W, height: H_, viewBox: `0 0 ${W} ${H_}`, role: 'img', 'aria-label': o.aria || 'Group means with 95% confidence intervals' });
+  niceTicks(a, b, Math.max(3, Math.round((x1 - x0) / 90))).forEach(t => {
+    svg.appendChild(S('line', { x1: sx(t), x2: sx(t), y1: top, y2: H_ - bot, style: 'stroke:var(--grid)' }));
+    svg.appendChild(S('text', { x: sx(t), y: H_ - bot + 15, 'text-anchor': 'middle', 'font-size': 10.5 }, (o.tickFmt ? o.tickFmt(t) : String(+t.toFixed(3))).replace('-', MINUS)));
+  });
+  if (o.xlabel) svg.appendChild(S('text', { x: (x0 + x1) / 2, y: H_ - 4, 'text-anchor': 'middle', 'font-size': 11 }, o.xlabel));
+  const zero = Math.max(a, Math.min(0, b));
+  items.forEach((it, i) => {
+    const y = top + i * rowH + rowH / 2, c = it.color || 'var(--accent)';
+    svg.appendChild(S('text', { x: labelW, y: y + 4, 'text-anchor': 'end', 'font-size': 11.5, class: 't-ink' }, it.label.length > 34 ? it.label.slice(0, 33) + '…' : it.label));
+    if (it.m == null || !isFinite(it.m)) { svg.appendChild(S('text', { x: x0 + 4, y: y + 4, 'font-size': 11 }, 'too few respondents')); return; }
+    const xa = sx(Math.min(zero, it.m)), xb = sx(Math.max(zero, it.m));
+    const bar = S('rect', { x: xa, y: y - 8, width: Math.max(1, xb - xa), height: 16, rx: 2, style: `fill:${c};opacity:.88` });
+    tip(bar, `<b>${esc(it.label)}</b><br>${o.valFmt ? o.valFmt(it.m) : fmt(it.m)}${it.lo != null ? ` [${o.valFmt ? o.valFmt(it.lo) : fmt(it.lo)}, ${o.valFmt ? o.valFmt(it.hi) : fmt(it.hi)}]` : ''}${it.n === '' ? '' : '<br>n = ' + it.n}${it.sub ? '<br>' + it.sub : ''}`); svg.appendChild(bar);
+    if (it.lo != null) { svg.appendChild(S('line', { x1: sx(it.lo), x2: sx(it.hi), y1: y, y2: y, style: 'stroke:var(--ink);stroke-width:1.5' })); svg.appendChild(S('line', { x1: sx(it.lo), x2: sx(it.lo), y1: y - 4, y2: y + 4, style: 'stroke:var(--ink)' })); svg.appendChild(S('line', { x1: sx(it.hi), x2: sx(it.hi), y1: y - 4, y2: y + 4, style: 'stroke:var(--ink)' })); }
+    svg.appendChild(S('text', { x: W - (o.rightW || 90) + 8, y: y + 4, 'font-size': 11 }, `${o.valFmt ? o.valFmt(it.m) : fmt(it.m)}${it.n === '' ? '' : '  n=' + it.n}`));
+  });
+  if (a < 0 && b > 0) svg.appendChild(S('line', { x1: sx(0), x2: sx(0), y1: top, y2: H_ - bot, style: 'stroke:var(--muted);stroke-width:1.2' }));
+  host.appendChild(svg);
+}
+
+// line chart with optional CI bands. series: {name,color,pts:[{x,y,lo,hi}]}
+function lines(host, series, o = {}) {
+  host.innerHTML = '';
+  const lg = H('div', { class: 'lgd' }); series.forEach(s => lg.appendChild(H('div', { class: 'li' }, [H('span', { class: 'sw dot', style: `background:${s.color}` }), s.name]))); host.appendChild(lg);
+  const W = fitW(host, 480), Hh = o.h || 250, l = 46, r = 16, t = 10, b = 36;
+  const xs = [...new Set(series.flatMap(s => s.pts.map(p => p.x)))].sort((p, q) => p - q);
+  const ys = series.flatMap(s => s.pts.flatMap(p => [p.y, p.lo, p.hi])).filter(v => v != null && isFinite(v));
+  let a = Math.min(...ys, 0), c = Math.max(...ys, 0); const pad = (c - a) * .08 || .1; a -= pad; c += pad;
+  const sx = v => l + (xs.indexOf(v)) / Math.max(1, xs.length - 1) * (W - l - r), sy = v => t + (c - v) / (c - a) * (Hh - t - b);
+  const svg = S('svg', { width: W, height: Hh, viewBox: `0 0 ${W} ${Hh}`, role: 'img', 'aria-label': o.aria || 'Line chart' });
+  niceTicks(a, c, 5).forEach(v => { svg.appendChild(S('line', { x1: l, x2: W - r, y1: sy(v), y2: sy(v), style: 'stroke:var(--grid)' })); svg.appendChild(S('text', { x: l - 6, y: sy(v) + 4, 'text-anchor': 'end', 'font-size': 10.5 }, String(+v.toFixed(3)).replace('-', MINUS))); });
+  if (a < 0 && c > 0) svg.appendChild(S('line', { x1: l, x2: W - r, y1: sy(0), y2: sy(0), style: 'stroke:var(--muted);stroke-width:1.2' }));
+  xs.forEach(v => svg.appendChild(S('text', { x: sx(v), y: Hh - b + 16, 'text-anchor': 'middle', 'font-size': 10.5 }, o.xFmt ? o.xFmt(v) : String(v))));
+  if (o.xlabel) svg.appendChild(S('text', { x: (l + W - r) / 2, y: Hh - 4, 'text-anchor': 'middle', 'font-size': 11 }, o.xlabel));
+  if (o.ylabel) svg.appendChild(S('text', { x: 12, y: (t + Hh - b) / 2, 'text-anchor': 'middle', 'font-size': 11, transform: `rotate(-90 12 ${(t + Hh - b) / 2})` }, o.ylabel));
+  series.forEach(s => {
+    const pts = s.pts.filter(p => p.y != null);
+    if (pts.some(p => p.lo != null)) { const up = pts.map(p => `${sx(p.x)},${sy(p.hi)}`), dn = pts.slice().reverse().map(p => `${sx(p.x)},${sy(p.lo)}`); svg.appendChild(S('polygon', { points: up.concat(dn).join(' '), style: `fill:${s.color};opacity:.10` })); }
+    svg.appendChild(S('polyline', { points: pts.map(p => `${sx(p.x)},${sy(p.y)}`).join(' '), style: `fill:none;stroke:${s.color};stroke-width:2;stroke-linejoin:round` }));
+    pts.forEach(p => { const c_ = S('circle', { cx: sx(p.x), cy: sy(p.y), r: 4.5, style: `fill:${s.color};stroke:var(--surface);stroke-width:2` }); tip(c_, `<b>${esc(s.name)}</b><br>${o.xName || 'x'} = ${o.xFmt ? o.xFmt(p.x) : p.x}<br>${fmt(p.y, 3)}${p.lo != null ? ` [${fmt(p.lo, 3)}, ${fmt(p.hi, 3)}]` : ''}${p.n ? '<br>n = ' + p.n : ''}`); svg.appendChild(c_); });
+  });
+  host.appendChild(svg);
+}
+
+// generic table builder
+function table(cols, rows, o = {}) {
+  const t = H('table', { class: 'tbl' }); const th = H('tr'); cols.forEach(c => th.appendChild(H('th', { class: c.num ? 'num' : '' }, c.h))); t.appendChild(H('thead', {}, th));
+  const tb = H('tbody'); rows.forEach(r => { if (r._grp) { tb.appendChild(H('tr', { class: 'grp' }, H('td', { colspan: cols.length }, r._grp))); return; }
+    const tr = H('tr'); cols.forEach(c => { const v = c.f(r); const td = H('td', { class: (c.num ? 'num ' : '') + (c.cls ? c.cls(r) : '') }); if (typeof v === 'string' && c.html) td.innerHTML = v; else td.textContent = v == null ? '' : v; tr.appendChild(td); }); tb.appendChild(tr); });
+  t.appendChild(tb); return t;
+}
+function details(title, node) { const d = H('details', {}, [H('summary', {}, title), node]); return d; }
+function pills(host, opts, cur, cb) {
+  host.innerHTML = ''; opts.forEach(o => { const [k, l] = Array.isArray(o) ? o : [o, o]; const b = H('button', { class: 'pill' + (k === cur ? ' on' : ''), type: 'button', 'aria-pressed': k === cur }, l); b.onclick = () => { cb(k); pills(host, opts, k, cb); }; host.appendChild(b); });
+}
+function ctrl(label, node) { return H('div', { class: 'ctrl' }, [H('div', { class: 'clbl' }, label), node]); }
+function sel(opts, cur, cb, groups) {
+  const s = H('select'); if (groups) { groups.forEach(g => { const og = H('optgroup', { label: g[0] }); g[1].forEach(k => { const o = opts.find(x => x[0] === k); og.appendChild(H('option', { value: o[0] }, o[1])); }); s.appendChild(og); }); }
+  else opts.forEach(o => s.appendChild(H('option', { value: o[0] }, o[1]))); s.value = cur; s.onchange = () => cb(s.value); return s;
+}
+
+/* subgroup statistics from the respondent-level columns (used by the explorer and the stand tab) */
+function stats(vals) { const v = vals.filter(x => x != null && isFinite(x)); const n = v.length; if (n === 0) return { n: 0, m: null }; const m = sum(v) / n; if (n < 2) return { n, m, lo: null, hi: null, sd: null }; const sd = Math.sqrt(sum(v.map(x => (x - m) ** 2)) / (n - 1)), se = sd / Math.sqrt(n); return { n, m, sd, se, lo: m - 1.96 * se, hi: m + 1.96 * se }; }
+function pick(y, idx) { return idx.map(i => R[y][i]); }
+function indices(filter) { const out = []; for (let i = 0; i < N; i++) if (filter(i)) out.push(i); return out; }
+function diffStats(a, b) { const A = stats(a), B = stats(b); if (!A.n || !B.n || A.n < 2 || B.n < 2) return null; const d = A.m - B.m, se = Math.sqrt(A.se ** 2 + B.se ** 2); return { d, lo: d - 1.96 * se, hi: d + 1.96 * se, p: 2 * (1 - normCdf(Math.abs(d / se))), nA: A.n, nB: B.n, mA: A.m, mB: B.m }; }
+function normCdf(z) { const t = 1 / (1 + 0.2316419 * z), d = 0.3989423 * Math.exp(-z * z / 2); const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z >= 0 ? 1 - p : p; }
+/* ============================ shared lookups ============================ */
+const DIST = Object.fromEntries(DATA.desc.dist.map(d => [d.key, d]));
+const distAll = k => DIST[k].rows.find(r => r.group === 'All');
+const FAV = Object.fromEntries(DATA.desc.fav_summary.map(f => [f.country, f]));
+const COR = DATA.cor, EXP = DATA.exper;
+const coef = (y, v, lvlPart, sample = 'all') => COR.coefs.find(c => c.y === y && c.var === v && c.sample === sample && c.level.includes(lvlPart));
+const dom = (y, block) => COR.dominance.find(d => d.y === y && d.block === block);
+const cv = y => COR.cv.find(c => c.y === y);
+const SOL = ['Shared suffering', 'Religious solidarity'], STRAT = 'Strategic calculation';
+const solShare = y => sum(SOL.map(b => dom(y, b).phi)), stratShare = y => dom(y, STRAT).phi;
+function goLink(tab, text) { const a = H('a', { href: '#' + tab }, text); a.onclick = e => { e.preventDefault(); showTab(tab); }; return a; }
+function pooledEff(y, contrast) { return EXP.pooled.find(r => r.y === y && r.contrast === contrast); }
+
+/* ============================ STORY ============================ */
+function renderStory() {
+  const el = $('#p-story'); el.innerHTML = '';
+  const sy = distAll('sympathy'), pal = sy.pct[0] + sy.pct[1], isr = sy.pct[3] + sy.pct[4], dk = sy.pct[5] + sy.pct[6];
+  const ori = TREATED.map(a => eff('orient', a)); const bound = Math.max(...ori.flatMap(r => [Math.abs(r.lsd), Math.abs(r.hsd)]));
+  const skip = DATA.desc.skip_sym_fav; const sk = skip.find(r => r.skipped_sympathy === true), an = skip.find(r => r.skipped_sympathy === false);
+  const compl = DATA.quality.compliance_share * 100, under3 = 100 - compl;
+  const dOri = dom('orient', 'Shared suffering'), tot = dOri.total, cvo = cv('orient').all_predictors;
+  const sS = ori[0], sR = ori[1], sU = ori[2], simU = eff('similar', 'Suffering'), simR = eff('similar', 'Religious');
+  const relR = eff('fav_isr_rel', 'Religious'), usaR = eff('fav_usa', 'Religious'), turR = eff('fav_turkey', 'Religious');
+  const E = coef('orient', 'm_educ', 'Institute'), U = coef('orient', 'm_usaally', 'is a good ally'), K = coef('orient', 'm_kurdid', 'very important'), A = coef('orient', 'm_arab', 'harmed'), W = coef('orient', 'm_war_econ', 'large'), T = coef('orient', 'm_trust', 'Trusts');
+  const prayS = coef('similar', 'm_prayer', 'several'), harmS = coef('similar', 'm_arab', 'harmed');
+
+  el.appendChild(H('section', {}, [
+    H('h2', { class: 'sh' }, 'The short version'),
+    H('p', { class: 'lead', html: `Iraqi Kurds in this sample lean strongly toward the Palestinians and rate Israel lower than any other country we asked about. <b>A single sentence</b> about Israel’s support for Kurdish independence, about shared Muslim identity, or about shared persecution <b>did not change that</b>. What does differ between people is modest and patterned: education, whether they see the United States as a good ally, and how important being Kurdish is to them.` }),
+    H('div', { class: 'stat-row', html: [
+      [`${pc(pal)}`, `of respondents are more sympathetic to the Palestinians (${pc(sy.pct[0])} “much more”). Only ${pc(isr, 1)} are more sympathetic to the Israelis.`],
+      [`${fmt(FAV.Israel.mean, 1)}`, `mean favorability of Israel on a 0–10 scale; ${pc(FAV.Israel.share0 * 100)} give it a 0. The United States averages ${fmt(FAV['United States'].mean, 1)}, Turkey ${fmt(FAV.Turkey.mean, 1)}.`],
+      [`±${fmt(bound, 2)} SD`, `the largest effect any of the three passages could have had on the orientation index (95% CI limits). The point estimates are ${sgn(sS.esd)}, ${sgn(sR.esd)} and ${sgn(sU.esd)}.`],
+      [`${pc(compl)}`, `of respondents who heard a passage spent at least 3 seconds on it. Exposure was brief, which limits what this experiment can say.`],
+      [`${fmt(tot * 100, 0)}%`, `of the variation in the orientation index is explained by everything we measured; cross-validated, ${fmt(cvo * 100, 1)}%.`]
+    ].map(([v, l]) => `<div class="stat"><div class="stat-v">${v}</div><div class="stat-l">${l}</div></div>`).join('') })
+  ]));
+
+  const sec = H('section', {}, [H('h2', { class: 'sh' }, ['What each passage did', H('small', {}, 'Effect on four outcomes, in control-group standard deviations; shaded band = ±0.2 SD. Intervals are 95%, no controls.')])]);
+  const host = H('div', { class: 'card' }); sec.appendChild(host);
+  const rows = []; [['orient', 'Orientation index (higher = more toward Israel)'], ['sym_isr', 'Sympathy balance (higher = more toward Israelis)'], ['fav_isr', 'Israel favorability'], ['fav_isr_rel', 'Israel vs the other four countries'], ['similar', 'Kurd–Palestinian similarity']].forEach(([y, l]) => {
+    rows.push({ head: l }); TREATED.forEach(a => { const r = eff(y, a); rows.push({ label: ARMLAB[a].split(':')[0] + ' passage', est: r.esd, lo: r.lsd, hi: r.hsd, color: ARMC[a], fill: r.q < .10 ? 'full' : r.p < .05 ? 'light' : 'hollow', tip: `<b>${esc(ARMLAB[a])}</b><br>${esc(OUT[y].label)}<br>${sgn(r.esd)} SD [${sgn(r.lsd)}, ${sgn(r.hsd)}]<br>${pe(r.p)}, ${qe(r.q)}<br>n = ${r.n}` }); });
+  });
+  host.appendChild(H('div', { class: 'lgd', html: ARMS.slice(1).map(a => `<div class="li"><span class="sw dot" style="background:${ARMC[a]}"></span>${esc(ARMLAB[a])}</div>`).join('') + `<div class="li">● filled: q &lt; .10 &nbsp; ◐ light: p &lt; .05 only &nbsp; ○ hollow: neither</div>` }));
+  const fh = H('div'); host.appendChild(fh); forest(fh, rows, { band: 0.2, labelW: 190, rightW: 170, valFmt: v => sgn(v), xlabel: 'Effect vs control (SD of control group)' });
+  sec.appendChild(H('p', { class: 'note', html: `The religious passage is the only one that gets near conventional significance (${sgn(sR.esd)} SD on the index, ${pe(sR.p)}, ${qe(sR.q)}), but the same passage also lowered ratings of the United States (${fmt(usaR.est, 2)} points), Turkey (${fmt(turR.est, 2)}) and the Israel-relative outcome moved ${sgn(relR.esd)} SD, so it looks like a general dip in warmth after hearing any passage about the conflict, not an Israel-specific change.` }));
+  el.appendChild(sec);
+
+  const f = H('section', {}, [H('h2', { class: 'sh' }, 'Five things to take from the data')]);
+  const wrap = H('div', { class: 'findings' }); f.appendChild(wrap);
+  const card = (c, t, ps, go) => { const d = H('div', { class: 'finding', style: `border-left-color:${c}` }, [H('h4', {}, t)]); ps.forEach(p => d.appendChild(H('p', { html: p }))); if (go) d.appendChild(H('div', { class: 'go' }, ['See ', goLink(go[0], go[1])])); wrap.appendChild(d); };
+  const fa = DATA.desc.fav_pairs.find(p => p.country === 'United States');
+  const anyW = 100 - FAV.Israel.share0 * 100;
+  card('var(--p2)', `1. Sympathy is lopsided and Israel is the least-liked country, but the floor is not everyone`, [
+    `${pc(pal, 1)} sympathize more with the Palestinians and ${pc(isr, 1)} with the Israelis; ${pc(dk, 1)} did not answer. Those who skipped that question rate Israel higher than those who answered (${fmt(sk.mean_fav_isr, 1)} vs ${fmt(an.mean_fav_isr, 1)} on 0–10; ${pc(sk.share_any_warmth * 100)} vs ${pc(an.share_any_warmth * 100)} give any warmth), so the pro-Israeli share is better read as a range, ${pc(isr, 1)} to ${pc(isr + dk, 1)}.`,
+    `Israel averages ${fmt(FAV.Israel.mean, 1)}, below Turkey, Syria, Iran and the US; ${pc(anyW)} of respondents give it at least some warmth. Only ${pc(distAll('similar').pct[3] + distAll('similar').pct[4])} think Kurds and Palestinians are similar to a large extent.`], ['stand', 'Where Kurds stand']);
+  card('var(--c-strat)', `2. One sentence does not move these attitudes`, [
+    `None of the passages moves the orientation index by more than ${fmt(bound, 2)} SD, and most effects are statistically smaller than ±0.2 SD. The strategic passage (Israel openly backed Kurdish independence in 2017) moved the index by ${sgn(sS.esd)} SD [${sgn(sS.lsd)}, ${sgn(sS.hsd)}], the shared-persecution passage ${sgn(sU.esd)} [${sgn(sU.lsd)}, ${sgn(sU.hsd)}], the religious passage ${sgn(sR.esd)} [${sgn(sR.lsd)}, ${sgn(sR.hsd)}].`,
+    `The manipulation check did not work: perceived Kurd–Palestinian similarity did not rise after the shared-persecution passage (${sgn(simU.esd)} SD) or the religious passage (${sgn(simR.esd)}). ${pc(under3)} of treated respondents spent under 3 seconds on the passage; effects grow among longer readers, but reading time is not randomized.`], ['exp', 'The experiment']);
+  card('var(--c-suff)', `3. Solidarity versus strategy: neither wins as persuasion; as correlates it is close to a draw`, [
+    `The strategic and solidarity passages cannot be told apart (strategic + suffering = ${sgn(EXP.strategy.find(r => r.y === 'orient' && r.model === 'no' && r.contrast.startsWith('Strategic vs Suffering')).esd)} SD, ${pe(EXP.strategy.find(r => r.y === 'orient' && r.model === 'no' && r.contrast.startsWith('Strategic vs Suffering')).p)}). Across measured characteristics, the solidarity blocks (family harm and prayer) carry ${fmt(solShare('orient') * 100, 1)} points of explained variance in the orientation index against ${fmt(stratShare('orient') * 100, 1)} for the strategic block (threat, trust, contact, view of the US). For Israel relative to other countries, strategy carries ${fmt(stratShare('fav_isr_rel') * 100, 1)} against ${fmt(solShare('fav_isr_rel') * 100, 1)}.`,
+    `Solidarity shows up as perceived similarity, not as sympathy: frequent prayer goes with seeing Palestinians as similar to Kurds (${sgn(prayS.est)} SD [${sgn(prayS.lo)}, ${sgn(prayS.hi)}]), and so does family harm from Arabization (${sgn(harmS.est)}), but neither goes with a more pro-Palestinian stance.`], ['verdict', 'Verdicts']);
+  const flagO = COR.joint.filter(j => j.y === 'orient' && j.q < .10).sort((x, y2) => x.p - y2.p);
+  const AS = coef('sym_isr', 'm_arab', 'harmed');
+  card('var(--c-relig)', `4. What does vary: education, the US-ally belief, and the strength of Kurdish identity`, [
+    `${flagO.length} characteristics pass the joint test for the orientation index (BH q &lt; .10): ${flagO.map(j => j.label.toLowerCase()).join(', ')}. Adjusted for everything else, in control-group SDs (positive = toward Israel): university or institute education ${sgn(E.est)} [${sgn(E.lo)}, ${sgn(E.hi)}]; thinking the US is a good ally to the Kurds ${sgn(U.est)} [${sgn(U.lo)}, ${sgn(U.hi)}]; being Kurdish very important ${sgn(K.est)} [${sgn(K.lo)}, ${sgn(K.hi)}].`,
+    `Weaker, exploratory hints: family harm from Arabization leans toward Israel (${sgn(A.est)} SD on the index, ${pe(A.p)}, ${qe(COR.joint.find(j => j.y === 'orient' && j.var === 'm_arab').q)}; ${sgn(AS.est)} on sympathy, ${qe(COR.joint.find(j => j.y === 'sym_isr' && j.var === 'm_arab').q)}). Hardship from the Iran war shows no reliable association once the other characteristics are held constant.`,
+    `Together these characteristics predict little: out-of-sample R² is ${fmt(cvo * 100, 1)}% for the index. Attitudes are close to uniform, with a small, patterned tail.`], ['cor', 'What goes with attitudes']);
+  card('var(--muted)', `5. Where our expectations were wrong`, [
+    `Stronger Kurdish identity went with <b>less</b> warmth toward Israel, not more. Distrust of Arabs, held by ${pc(DATA.desc.sample.find(s => s.mod === 'm_trust' && s.level === 'Distrusts Arabs').pct)} of respondents, is unrelated to attitudes toward Israel and Palestinians (${sgn(T.est)} SD [${sgn(T.lo)}, ${sgn(T.hi)}]). Family harm from Arabization goes with a modest lean toward Israel and, more weakly, with seeing Palestinians as more similar to Kurds (${sgn(harmS.est)} SD, ${pe(harmS.p)}). A simple harm-breeds-solidarity story gets no support, and the enemy-of-my-enemy story only weak support.`], ['verdict', 'Verdicts']);
+  el.appendChild(f);
+  el.appendChild(H('section', {}, [H('h2', { class: 'sh' }, 'How to read this dashboard'), H('div', { class: 'howto', html: `<div class="howto-t">Conventions</div><ul>
+    <li><b>Unweighted.</b> The file has no survey weights, gender, or interviewer IDs. Percentages describe these 1,781 respondents, not the Kurdistan Region.</li>
+    <li><b>Causal claims</b> rest only on the randomized passages (The experiment, For whom). Everything in What goes with attitudes is association.</li>
+    <li><b>Multiplicity.</b> Heterogeneity and family-wise results use Benjamini–Hochberg q-values; “flagged” means q &lt; .10, as in the other projects. Unadjusted p-values are shown next to them.</li>
+    <li><b>Direction.</b> Higher orientation, sympathy balance and Israel favorability always mean more toward Israel; “Pro-Palestinian” shares are labelled as such. Effects are in control-group SDs unless marked.</li>
+    <li><b>Floors.</b> 74% rate Israel 0 and 71% are “much more” sympathetic to the Palestinians, so there is little room to move toward Israel. Share outcomes and a country-relative outcome are shown alongside the scales.</li></ul>` })]));
+}
+
+/* ============================ WHERE KURDS STAND ============================ */
+let standSplit = 'none';
+function renderStand() {
+  const el = $('#p-stand'); el.innerHTML = '';
+  // ---- A. sympathy
+  const secA = H('section', {}, [H('h2', { class: 'sh' }, ['Sympathy: Israelis or Palestinians?', H('small', {}, '“When you think about the situation in the Middle East, in general do you see yourself as sympathizing more with the Israeli or the Palestinian perspective?” Respondents from all four arms, answers collected after the passage.')])]);
+  const cA = H('div', { class: 'card' }); secA.appendChild(cA);
+  const ctr = H('div', { class: 'ctrls' }); const hostA = H('div');
+  const opts = [['none', 'All respondents']].concat(DATA.meta.explorer_mods.filter(m => !['m_week', 'm_order'].includes(m.key)).map(m => [m.key, m.label]));
+  if (R) ctr.appendChild(ctrl('Split by', sel(opts, standSplit, v => { standSplit = v; drawA(); })));
+  cA.appendChild(ctr); cA.appendChild(hostA);
+  const SYL = ['Much more Palestinian', 'Somewhat more Palestinian', 'Equally both', 'Somewhat more Israeli', 'Much more Israeli', 'Don’t know or no answer'];
+  function symRow(label, idx) { const c = [0, 0, 0, 0, 0, 0]; idx.forEach(i => { const v = R.sym_isr[i]; c[v == null ? 5 : v + 2]++; }); const n = idx.length; return { label, n, pct: c.map(x => 100 * x / n) }; }
+  function drawA() {
+    if (!R) { const s0 = distAll('sympathy'); stack(hostA, [{ label: 'All respondents', n: s0.n, pct: s0.pct }], DIST.sympathy.levels, POL5.concat(DKC), { labelW: 250 }); return; }
+    const rows = [symRow('All respondents', indices(() => true))];
+    if (standSplit !== 'none') { const m = EXM[standSplit]; m.levels.forEach((l, k) => { const idx = indices(i => R[standSplit][i] === k); if (idx.length >= 20) rows.push(symRow(l, idx)); }); const miss = indices(i => R[standSplit][i] == null); }
+    stack(hostA, rows, SYL, POL5.concat(['var(--dk)']), { labelW: 250, lightText: [0, 4] });
+  }
+  drawA();
+  secA.appendChild(H('p', { class: 'note', html: `Gold = toward the Palestinians, violet = toward the Israelis, gray = no answer. Groups with fewer than 20 respondents are not shown. Splits are descriptive and unadjusted.` }));
+  el.appendChild(secA);
+
+  // ---- B. favorability
+  const secB = H('section', {}, [H('h2', { class: 'sh' }, ['How favorably do Kurds view five countries?', H('small', {}, '0 = very unfavorable, 10 = very favorable. Israel is the lowest-rated of the five, but all five are rated low.')])]);
+  const cB = H('div', { class: 'card' }); secB.appendChild(cB);
+  const order = ['Israel', 'Turkey', 'Syria', 'Iran', 'United States'];
+  const hb = H('div'); cB.appendChild(hb);
+  bars(hb, order.map(c => ({ label: c, m: FAV[c].mean, lo: FAV[c].lo, hi: FAV[c].hi, n: FAV[c].n, color: c === 'Israel' ? 'var(--i2)' : 'var(--c-ctrl)', sub: `${pc(FAV[c].share0 * 100)} rate 0; ${pc(FAV[c].share_ge5 * 100)} rate 5 or higher` })), { min: 0, max: 5, labelW: 120, xlabel: 'Mean favorability (0–10), 95% CI', valFmt: v => fmt(v, 2) });
+  cB.appendChild(H('h4', { class: 'sh2' }, 'Distribution of ratings'));
+  const hbs = H('div'); cB.appendChild(hbs);
+  const BL = DATA.desc.fav_bins[0].levels;
+  stack(hbs, order.map(c => { const b = DATA.desc.fav_bins.find(x => x.country === c).rows.find(r => r.group === 'All'); return { label: c, n: b.n, pct: b.pct }; }), BL, ['var(--seq5)', 'var(--seq3)', 'var(--seq2)', 'var(--seq1)', 'var(--na)'], { labelW: 120, lightText: [0] });
+  cB.appendChild(H('h4', { class: 'sh2' }, 'Israel compared with each other country, same respondent'));
+  cB.appendChild(table([{ h: 'Compared with' , f: r => r.country }, { h: 'Israel rated lower', num: 1, f: r => pc(r.israel_lower * 100) }, { h: 'Equal', num: 1, f: r => pc(r.israel_equal * 100) }, { h: 'Israel rated higher', num: 1, f: r => pc(r.israel_higher * 100) }, { h: 'Mean difference (points)', num: 1, f: r => `${sgn(r.mean_diff)} [${sgn(r.lo)}, ${sgn(r.hi)}]` }, { h: 'n', num: 1, f: r => r.n }], DATA.desc.fav_pairs));
+  secB.appendChild(H('p', { class: 'note', html: `Israel’s rating correlates ${fmt(DATA.desc.corr.matrix[1][4], 2)} with Turkey’s and ${fmt(DATA.desc.corr.matrix[1][3], 2)} with the US rating (Spearman), so part of any country rating is a general tendency to rate high or low. The Israel-relative outcome subtracts the average of the other four ratings.` }));
+  el.appendChild(secB);
+
+  // ---- C. similarity and US ally
+  const secC = H('section', {}, [H('h2', { class: 'sh' }, ['Perceived similarity, and the United States as an ally'])]);
+  const cC = H('div', { class: 'card' }); secC.appendChild(cC);
+  const mk = (key, colors, light, title) => { cC.appendChild(H('h4', { class: 'sh2', style: 'margin-top:0' }, title)); const h = H('div'); cC.appendChild(h); const d = DIST[key]; const rows = [{ label: 'All respondents', n: distAll(key).n, pct: distAll(key).pct }]; stack(h, rows, d.levels, colors, { labelW: 130, lightText: light }); };
+  mk('similar', SEQ5.concat(DKC), [3, 4], 'To what extent are the Kurdish and Palestinian peoples similar to each other?');
+  mk('usa_ally', ['var(--a2)', 'var(--a1)', 'var(--mid)', 'var(--g1)', 'var(--g2)'].concat(DKC), [0, 4], 'The United States is a good ally to the Kurds (agree or disagree)');
+  secC.appendChild(H('p', { class: 'note', html: `Perceived similarity is lower than sympathy would suggest: Kurds are overwhelmingly sympathetic to Palestinians without seeing the two peoples as alike. The US-ally item turns out to be the strongest correlate of warmth toward Israel (see What goes with attitudes).` }));
+  el.appendChild(secC);
+
+  // ---- D. typology
+  const secD = H('section', {}, [H('h2', { class: 'sh' }, ['A simple typology', H('small', {}, 'Rule-based, from sympathy and the Israel rating. No statistical clustering.')])]);
+  const cD = H('div', { class: 'card' }); secD.appendChild(cD);
+  const TL = DATA.meta.type_levels, TC = ['var(--p2)', 'var(--p1)', 'var(--p0)', 'var(--p00)', 'var(--mid)', 'var(--i2)', 'var(--na)'];
+  const trows = [{ label: 'All respondents', n: N, pct: TL.map(t => DATA.desc.typology.find(x => x.type === t).share) }];
+  ['Erbil', 'Duhok', 'Sulaymaniyah'].forEach(g => { const rr = DATA.desc.typology_by_gov.filter(x => x.gov === g); const n = DATA.meta.gov_n[g]; trows.push({ label: g, n, pct: TL.map(t => (rr.find(x => x.type === t) || { share: 0 }).share) }); });
+  const hd = H('div'); cD.appendChild(hd); stack(hd, trows, TL, TC, { labelW: 130, lightText: [0, 5] });
+  secD.appendChild(H('p', { class: 'note', html: `“Pro-Palestinian” = somewhat or much more sympathetic to Palestinians. Warmth uses the 0–10 Israel rating: none = 0, a little = 1–4, neutral or warm = 5–10. Sulaymaniyah stands out for its lower share with any warmth toward Israel.` }));
+  el.appendChild(secD);
+
+  // ---- E. correlations
+  const secE = H('section', {}, [H('h2', { class: 'sh' }, ['How attitudes hang together', H('small', {}, 'Spearman correlations between items, all respondents. Blue = positive, orange = negative; the number is the coefficient.')])]);
+  const cE = H('div', { class: 'card' }); secE.appendChild(cE);
+  const L = DATA.desc.corr.labels, M = DATA.desc.corr.matrix; const t = H('table', { class: 'heat' }); const hr = H('tr', {}, [H('th')]); L.forEach(l => hr.appendChild(H('th', { style: 'writing-mode:vertical-rl;transform:rotate(180deg);height:120px;text-align:left;white-space:nowrap' }, l))); t.appendChild(hr);
+  M.forEach((row, i) => { const tr = H('tr', {}, [H('td', { class: 'rl', style: 'cursor:default' }, L[i])]); row.forEach((v, j) => { const a = Math.round(Math.abs(v) * 80); const td = H('td', { style: i === j ? '' : `background:color-mix(in srgb, ${v >= 0 ? 'var(--c-strat)' : 'var(--c-relig)'} ${a}%, transparent);color:var(--ink)` }, i === j ? '' : fmt(v, 2).replace('-', MINUS)); tr.appendChild(td); }); t.appendChild(tr); });
+  cE.appendChild(t);
+  const st = DATA.desc.style[0];
+  secE.appendChild(H('p', { class: 'note', html: `Sympathy balance and Israel favorability correlate ${fmt(M[0][1], 2)}, the basis for combining them in the orientation index. Trust in Arabs is essentially unrelated to either (${fmt(M[0][9], 2)} and ${fmt(M[1][9], 2)}). Kurdish identity is negatively related to both (${fmt(M[0][10], 2)} and ${fmt(M[1][10], 2)}).` }));
+  el.appendChild(secE);
+
+  // ---- F. non-response
+  const secF = H('section', {}, [H('h2', { class: 'sh' }, ['Who does not answer, and what that implies', H('small', {}, 'Don’t know, no answer and refusals, shown as the share of all respondents missing each item.')])]);
+  const cF = H('div', { class: 'card' }); secF.appendChild(cF);
+  const NL = { sym_isr: 'Sympathy (Israelis vs Palestinians)', fav_isr: 'Favorability of Israel', fav_usa: 'Favorability of the US', fav_turkey: 'Favorability of Turkey', fav_iran: 'Favorability of Iran', fav_syria: 'Favorability of Syria', similar: 'Kurd–Palestinian similarity', usa_ally: 'The US is a good ally' };
+  cF.appendChild(table([{ h: 'Item', f: r => NL[r.item] }, { h: 'Missing', num: 1, f: r => pc(r.rate, 1) }], DATA.desc.nonresp_overall));
+  const skip = DATA.desc.skip_sym_fav, sk = skip.find(r => r.skipped_sympathy === true), an = skip.find(r => r.skipped_sympathy === false), sy = distAll('sympathy');
+  secF.appendChild(H('p', { class: 'note', html: `The sympathy question has the highest non-response of the Israel–Palestine items (${pc(sy.pct[5] + sy.pct[6], 1)}), about twice the rate on the Israel rating. People who skipped sympathy but rated Israel give it a higher rating than people who answered both (${fmt(sk.mean_fav_isr, 2)} vs ${fmt(an.mean_fav_isr, 2)}; ${pc(sk.share_any_warmth * 100)} vs ${pc(an.share_any_warmth * 100)} with any warmth; n = ${sk.n} and ${an.n}). That is what hidden pro-Israeli sentiment behind a sensitive item would look like, although it is also what disengagement would look like. <b>Bounds:</b> if every non-answer were pro-Israeli, ${pc(sy.pct[3] + sy.pct[4] + sy.pct[5] + sy.pct[6], 1)} would be more sympathetic to the Israelis; if none were, ${pc(sy.pct[3] + sy.pct[4], 1)}. The pro-Palestinian share is between ${pc(sy.pct[0] + sy.pct[1], 1)} and ${pc(sy.pct[0] + sy.pct[1] + sy.pct[5] + sy.pct[6], 1)}.` }));
+  cF.appendChild(H('h4', { class: 'sh2' }, 'Non-response by governorate'));
+  cF.appendChild(table([{ h: 'Group', f: r => r.level }, { h: 'Sympathy missing', num: 1, f: r => pc(r.sym_missing, 1) }, { h: 'Israel rating missing', num: 1, f: r => pc(r.fav_isr_missing, 1) }, { h: 'n', num: 1, f: r => r.n }], DATA.desc.nonresp_by.filter(r => r.mod === 'm_gov')));
+  el.appendChild(secF);
+}
+/* ============================ WHAT GOES WITH ATTITUDES ============================ */
+const COR_Y = [['orient', 'Orientation index'], ['sym_isr', 'Sympathy balance'], ['fav_isr', 'Israel favorability'], ['fav_isr_any', 'Any warmth toward Israel'], ['fav_isr_rel', 'Israel vs other countries'], ['similar', 'Kurd–Palestinian similarity'], ['sh_pal_strong', 'Strongly pro-Palestinian']];
+const BLOCKCOL = b => SOL.includes(b) ? 'var(--c-suff)' : b === STRAT ? 'var(--c-strat)' : 'var(--c-ctrl)';
+let corY = 'orient', corSample = 'all', corGradVar = 'm_usaally';
+function renderCor() {
+  const el = $('#p-cor'); el.innerHTML = '';
+  const intro = H('section', {}, [H('h2', { class: 'sh' }, ['What goes with attitudes', H('small', {}, 'Association, not cause. Outcomes in control-group SDs; every characteristic enters at once, so each estimate is net of the others and of the passage received.')]),
+    H('div', { class: 'howto', html: `<div class="howto-t">Reading this tab</div><ul>
+      <li><b>Accounts.</b> Characteristics are grouped by the explanation they speak to: shared suffering (family harm), religious solidarity (prayer), strategic calculation (main threat, trust in and contact with Arabs, view of the US as an ally), Kurdish national identity, grievance, politics and information, Iran war exposure, and demographics and place.</li>
+      <li><b>Samples.</b> “All respondents” adds passage fixed effects (the passages barely move outcomes, see The experiment). “Control arm only” is the pre-registered clean sample but has only about 470 respondents.</li>
+      <li><b>Timing.</b> Family harm, the US-ally item and Iran war exposure were asked after the passage; the passages do not change them (see The experiment, randomization checks).</li></ul>` })]);
+  el.appendChild(intro);
+  const c = H('div', { class: 'ctrls' }); const yh = H('div', { class: 'pills' }), sh = H('div', { class: 'pills' });
+  c.appendChild(ctrl('Outcome', yh)); c.appendChild(ctrl('Sample', sh)); intro.appendChild(c);
+  const body = H('div'); el.appendChild(body);
+  const draw = () => { pills(yh, COR_Y, corY, v => { corY = v; draw(); }); pills(sh, [['all', 'All respondents (passage fixed effects)'], ['control', 'Control arm only']], corSample, v => { corSample = v; draw(); }); drawCorBody(body); };
+  draw();
+}
+function drawCorBody(body) {
+  body.innerHTML = '';
+  const y = corY, o = OUT[y], isShare = o.scale === 'share';
+  // ---- dominance
+  const sec1 = H('section', {}, [H('h3', { class: 'sh' }, ['Which accounts carry the most explanatory weight?', H('small', {}, `Share of explained variance in “${o.label}” attributed to each block (Shapley decomposition across all orderings; whiskers are estimate ± 1.96 bootstrap standard errors, resampling sub-districts).`)])]);
+  const rows = COR.dominance.filter(d => d.y === y).slice().sort((a, b) => b.phi - a.phi);
+  const card = H('div', { class: 'card' }); sec1.appendChild(card); const hb = H('div'); card.appendChild(hb);
+  bars(hb, rows.map(d => ({ label: d.block, m: d.phi * 100, lo: d.lo * 100, hi: d.hi * 100, n: '', color: BLOCKCOL(d.block), sub: `${fmt(d.share * 100, 0)}% of explained variance; alone ${fmt(d.alone * 100, 1)} pts, unique ${fmt(d.uniq * 100, 1)} pts` })), { min: 0, labelW: 200, xlabel: 'Percentage points of R², ± 1.96 bootstrap SE', valFmt: v => fmt(v, 1), rightW: 60 });
+  card.appendChild(H('div', { class: 'lgd', style: 'margin-top:8px', html: `<div class="li"><span class="sw" style="background:var(--c-suff)"></span>Solidarity accounts (family harm, prayer)</div><div class="li"><span class="sw" style="background:var(--c-strat)"></span>Strategic calculation</div><div class="li"><span class="sw" style="background:var(--c-ctrl)"></span>Other blocks</div>` }));
+  const cvr = cv(y);
+  sec1.appendChild(H('p', { class: 'note', html: `Everything together explains ${fmt(rows[0].total * 100, 1)}% of the variance beyond the passage indicators; out-of-sample (10-fold) R² is ${fmt(cvr.all_predictors * 100, 1)}%. Solidarity blocks sum to ${fmt(solShare(y) * 100, 1)} points and the strategic block carries ${fmt(stratShare(y) * 100, 1)}. Whiskers overlapping zero or each other mean the ranking of blocks is not reliable. Demographics and place usually come out on top because they bundle five characteristics.` }));
+  body.appendChild(sec1);
+  // ---- coefficients
+  const sec2 = H('section', {}, [H('h3', { class: 'sh' }, ['Adjusted associations, characteristic by characteristic', H('small', {}, `Difference in “${o.label}” (control-group SDs) for each category against its reference category, holding the other characteristics constant. Standard errors clustered by sub-district.`)])]);
+  const card2 = H('div', { class: 'card' }); sec2.appendChild(card2); const hf = H('div', { class: 'scroll-y' }); card2.appendChild(hf);
+  const jq = {}; COR.joint.filter(j => j.y === y).forEach(j => jq[j.var] = j);
+  const frows = []; DATA.meta.blocks.forEach(b => { const cs = COR.coefs.filter(c => c.y === y && c.sample === corSample && c.block === b); if (!cs.length) return; frows.push({ head: b });
+    let lastVar = null; cs.forEach(c => { if (c.var !== lastVar) { lastVar = c.var; const m = MODS[c.var]; const ref = c.var === 'm_threat' ? 'Iraqi government, militias or extremists' : m.levels[0]; frows.push({ sub: `${c.label}  (reference: ${ref})` }); } const j = jq[c.var]; const sig = j && j.q < .10; frows.push({ label: c.level, est: c.est, lo: c.lo, hi: c.hi, color: BLOCKCOL(b), fill: sig ? 'full' : c.p < .05 ? 'light' : 'hollow', tip: `<b>${esc(c.label)}</b><br>${esc(c.level)}<br>${sgn(c.est)} SD [${sgn(c.lo)}, ${sgn(c.hi)}]<br>${pe(c.p)}; joint test for this characteristic q = ${j ? pf(j.q) : '–'}<br>n = ${c.n}` }); }); });
+  card2.insertBefore(H('div', { class: 'lgd', html: `<div class="li">● filled: the characteristic passes the joint test (BH q &lt; .10) &nbsp; ◐ light: this category p &lt; .05 only &nbsp; ○ hollow: neither</div>` }), hf);
+  forest(hf, frows, { labelW: 330, rightW: 150, rowH: 22, maxLabel: 60, xlabel: 'Difference in control-group SDs (reference categories: first level of each characteristic; threat: Iraqi government, militias or extremists)' });
+  const flagged = COR.joint.filter(j => j.y === y && j.q < .10).sort((a, b) => a.p - b.p);
+  sec2.appendChild(H('p', { class: 'note', html: flagged.length ? `Characteristics passing the joint test (q &lt; .10): ${flagged.map(j => `<b>${esc(j.label)}</b> (${pe(j.p)})`).join('; ')}. ${corSample === 'control' ? 'Control-only estimates are noisier; compare with the all-respondent view.' : ''}` : `No characteristic passes the joint test at q &lt; .10 for this outcome.` }));
+  const tb = table([{ h: 'Characteristic', f: r => r.label }, { h: 'Category', f: r => r.level }, { h: 'Estimate (SD)', num: 1, f: r => sgn(r.est) }, { h: '95% CI', num: 1, f: r => `[${sgn(r.lo)}, ${sgn(r.hi)}]` }, { h: 'p', num: 1, f: r => pf(r.p) }, { h: 'n', num: 1, f: r => r.n }], COR.coefs.filter(c => c.y === y && c.sample === corSample));
+  sec2.appendChild(details('Show as a table', tb));
+  body.appendChild(sec2);
+  // ---- gradient
+  const sec3 = H('section', {}, [H('h3', { class: 'sh' }, ['Look at one characteristic', H('small', {}, 'Raw group averages (no adjustment), all respondents, unclustered 95% intervals.')])]);
+  const card3 = H('div', { class: 'card' }); sec3.appendChild(card3);
+  const pv = DATA.meta.mods.map(m => [m.key, m.label]); const cc = H('div', { class: 'ctrls' }); card3.appendChild(cc); const gh = H('div'); card3.appendChild(gh);
+  const drawG = () => { if (!R) { const g = COR.gradient.filter(r => r.y === y && r.var === corGradVar && r.n >= 20); if (!g.length) { gh.innerHTML = '<p class="note">Group averages for this outcome are not included in the aggregate version.</p>'; return; } bars(gh, g.map(r => ({ label: r.level, m: isShare ? r.m * 100 : r.m, lo: isShare ? r.lo * 100 : r.lo, hi: isShare ? r.hi * 100 : r.hi, n: r.n, color: 'var(--accent)' })), { labelW: 290, xlabel: `${o.label}${isShare ? ' (%)' : ''}`, valFmt: v => fmt(v, isShare ? 1 : 2), min: isShare ? 0 : undefined }); return; } const m = EXM[corGradVar]; const items = []; m.levels.forEach((l, k) => { const idx = indices(i => R[corGradVar][i] === k); const v = stats(pick(y, idx)); if (v.n >= 20) items.push({ label: l, m: isShare ? v.m * 100 : v.m, lo: isShare ? v.lo * 100 : v.lo, hi: isShare ? v.hi * 100 : v.hi, n: v.n, color: 'var(--accent)' }); });
+    bars(gh, items, { labelW: 290, xlabel: `${o.label}${isShare ? ' (%)' : ''}`, valFmt: v => fmt(v, isShare ? 1 : 2), min: isShare ? 0 : undefined }); };
+  cc.appendChild(ctrl('Characteristic', sel(pv, corGradVar, v => { corGradVar = v; drawG(); })));
+  drawG(); body.appendChild(sec3);
+}
+
+/* ============================ THE EXPERIMENT ============================ */
+const FAMS = [['headline', 'Headline outcomes', ['orient', 'sym_isr', 'fav_isr']], ['mech', 'Mechanism: similarity', ['similar', 'sim_hi']], ['shares', 'Sympathy shares', ['sh_pal_strong', 'sh_pal', 'sh_equal', 'sh_isr', 'sh_dk']], ['favcuts', 'Israel rating, other cuts', ['fav_isr_any', 'fav_isr_ge5', 'fav_isr_rel']], ['spill', 'Other countries (spillover)', ['fav_usa', 'fav_turkey', 'fav_iran', 'fav_syria', 'usa_ally']]];
+let expFam = 'headline', expModel = 'no', expUnits = 'sd', expDist = 'sympathy', stratY = 'orient', doseY = 'orient';
+const unitRaw = (y, v) => OUT[y].scale === 'share' ? v * 100 : v;
+function renderExp() {
+  const el = $('#p-exp'); el.innerHTML = '';
+  // ---- design
+  const s0 = H('section', {}, [H('h2', { class: 'sh' }, ['The experiment', H('small', {}, 'Four arms, assigned at random by the tablet during the interview. Each respondent heard one passage (or none) just before the outcome questions.')])]);
+  s0.appendChild(H('div', { class: 'arms', html: DATA.meta.arms.map(a => `<div class="arm" style="border-top-color:${ARMC[a.key]}"><h4>${esc(a.label.split(':')[0])}</h4><div class="n">${esc(a.label.includes(':') ? a.label.split(': ')[1] : 'no passage read')} · n = ${a.n}</div><blockquote>${a.key === 'Control' ? 'No passage was read.' : '“' + esc(a.text) + '”'}</blockquote></div>`).join('') }));
+  s0.appendChild(H('p', { class: 'note', html: `Compared with the pre-analysis plan, this is the strategic / solidarity / religious horse race as a single-factor design. The conjoint, the Baathist enemy-of-enemy statement and the genocide, statehood and “closer relationship” items are not in the file. Outcomes were fixed before estimation (00_expectations.md): the orientation index (mean of the control-standardized sympathy balance and Israel favorability) and its two components are primary; similarity is the mechanism check.` }));
+  el.appendChild(s0);
+
+  // ---- randomization and quality
+  const q = DATA.quality, sR = H('section', {}, [H('h3', { class: 'sh' }, ['Did randomization work?'])]);
+  const cR = H('div', { class: 'card' }); sR.appendChild(cR);
+  const om = q.omnibus[0], bal = q.balance.slice().sort((a, b) => a.p - b.p);
+  cR.appendChild(H('p', { class: 'txt', html: `<b>Arm sizes</b> ${q.arm_sizes.map(a => `${a.arm} ${a.n}`).join(', ')} (goodness-of-fit ${pe(q.arm_gof_p)}). <b>Joint balance:</b> pre-treatment characteristics together do not significantly predict assignment (${pe(om.p)}; arm-vs-control tests p = ${q.omnibus.slice(1).map(o => pf(o.p)).join(', ')}). <b>Single characteristics:</b> the smallest p-values are ${bal.slice(0, 3).map(b => `${esc(b.label)} (${pe(b.p)}, ${qe(b.q)})`).join('; ')}. Belonging to the KRG is slightly higher in the passage arms; it is weakly related to the outcomes, and the robustness table below adds it as a control.` }));
+  cR.appendChild(H('p', { class: 'txt', html: `<b>Measured after the passage.</b> Family harm (Anfal, Arabization), the US-ally item and the two Iran-war items come after the passage in the questionnaire. If the passages changed them, using them as moderators would be invalid. They did not: ` + q.post_moderators.map(p => `${esc(p.label)} (joint ${pe(p.joint_p)})`).join('; ') + '.' }));
+  cR.appendChild(details('Balance on every pre-treatment characteristic', table([{ h: 'Characteristic', f: r => r.label }, { h: 'p (chi-square, 4 arms)', num: 1, f: r => pf(r.p) }, { h: 'q (BH)', num: 1, f: r => pf(r.q) }, { h: 'n', num: 1, f: r => r.n }], q.balance.slice().sort((a, b) => a.p - b.p))));
+  el.appendChild(sR);
+
+  // ---- effects
+  const sE = H('section', {}, [H('h3', { class: 'sh' }, ['Effect of each passage', H('small', {}, 'Intention to treat: everyone is analysed in the arm they were assigned to. OLS with HC2 robust standard errors; covariates are those in the pre-analysis plan that are in this file.')])]);
+  const cE = H('div', { class: 'card' }); sE.appendChild(cE);
+  const cc = H('div', { class: 'ctrls' }); const fh = H('div', { class: 'pills' }), mh = H('div', { class: 'pills' }), uh = H('div', { class: 'pills' });
+  cc.appendChild(ctrl('Outcomes', fh)); cc.appendChild(ctrl('Model', mh)); cc.appendChild(ctrl('Units', uh)); cE.appendChild(cc);
+  const lg = H('div', { class: 'lgd', html: ARMS.slice(1).map(a => `<div class="li"><span class="sw dot" style="background:${ARMC[a]}"></span>${esc(ARMLAB[a])}</div>`).join('') + `<div class="li">● q &lt; .10 &nbsp; ◐ p &lt; .05 only &nbsp; ○ neither (q within outcome family)</div>` }); cE.appendChild(lg);
+  const eh = H('div'); cE.appendChild(eh); const et = H('div'); cE.appendChild(et);
+  const drawE = () => {
+    pills(fh, FAMS.map(f => [f[0], f[1]]), expFam, v => { expFam = v; drawE(); }); pills(mh, [['no', 'No controls'], ['cov', 'With pre-specified covariates']], expModel, v => { expModel = v; drawE(); }); pills(uh, [['sd', 'Control-group SDs'], ['raw', 'Raw units (points; shares in pp)']], expUnits, v => { expUnits = v; drawE(); });
+    const ys = FAMS.find(f => f[0] === expFam)[2], rows = [], trs = [];
+    ys.forEach(y => { rows.push({ head: `${OUT[y].label}  (${OUT[y].scale === 'share' ? 'share, pp' : OUT[y].scale})` }); TREATED.forEach(a => { const r = eff(y, a, expModel); const u = v => expUnits === 'sd' ? v : unitRaw(y, v);
+      const E = expUnits === 'sd' ? r.esd : u(r.est), L = expUnits === 'sd' ? r.lsd : u(r.lo), Hh = expUnits === 'sd' ? r.hsd : u(r.hi);
+      rows.push({ label: ARMLAB[a].split(':')[0], est: E, lo: L, hi: Hh, color: ARMC[a], fill: r.q < .10 ? 'full' : r.p < .05 ? 'light' : 'hollow', tip: `<b>${esc(ARMLAB[a])}</b><br>${esc(OUT[y].label)}<br>Control mean ${fmt(r.cm, 3)}<br>${sgn(r.est, 3)} [${sgn(r.lo, 3)}, ${sgn(r.hi, 3)}] raw<br>${sgn(r.esd)} SD<br>${pe(r.p)}, ${qe(r.q)}<br>n = ${r.n}` }); trs.push({ y, a, r }); }); });
+    forest(eh, rows, { band: expUnits === 'sd' ? 0.2 : null, labelW: 170, rightW: 160, xlabel: expUnits === 'sd' ? 'Effect vs control (SD of control group); shaded band = ±0.2 SD' : 'Effect vs control, raw units', valFmt: v => sgn(v, expUnits === 'sd' ? 2 : 2) });
+    et.innerHTML = ''; et.appendChild(details('Show as a table (both models)', table([{ h: 'Outcome', f: r => OUT[r.y].short }, { h: 'Passage', f: r => r.a }, { h: 'Control mean', num: 1, f: r => fmt(r.r.cm, 3) }, { h: 'Effect (raw)', num: 1, f: r => sgn(r.r.est, 3) }, { h: 'Effect (SD)', num: 1, f: r => sgn(r.r.esd) }, { h: '95% CI (SD)', num: 1, f: r => `[${sgn(r.r.lsd)}, ${sgn(r.r.hsd)}]` }, { h: 'p', num: 1, f: r => pf(r.r.p) }, { h: 'q', num: 1, f: r => pf(r.r.q) }, { h: 'Within ±0.2 SD? (TOST p)', num: 1, f: r => pf(r.r.tost) }, { h: 'n', num: 1, f: r => r.r.n }], trs)));
+    const ob = EXP.omnibus.filter(o => ys.includes(o.y)); et.appendChild(H('p', { class: 'note', html: `Joint test that the three passages jointly move the outcome (3 df): ` + ob.map(o => `${esc(OUT[o.y].short)} ${pe(o.p)} (${qe(o.q)})`).join('; ') + `. “Within ±0.2 SD” is a two one-sided test: p &lt; .05 means the effect is statistically smaller than 0.2 control SDs in either direction.` }));
+  };
+  drawE(); el.appendChild(sE);
+  sE.appendChild(H('p', { class: 'note', html: `<b>Pooling.</b> Any passage versus control: orientation index ${sgn(pooledEff('orient', 'Any passage vs control').esd)} SD [${sgn(pooledEff('orient', 'Any passage vs control').lsd)}, ${sgn(pooledEff('orient', 'Any passage vs control').hsd)}]; Israel rating above 0 ${sgn(pooledEff('fav_isr_any', 'Any passage vs control').est * 100, 1)} pp (${pe(pooledEff('fav_isr_any', 'Any passage vs control').p)}); US favorability ${sgn(pooledEff('fav_usa', 'Any passage vs control').est, 2)} points, Turkey ${sgn(pooledEff('fav_turkey', 'Any passage vs control').est, 2)}, Iran ${sgn(pooledEff('fav_iran', 'Any passage vs control').est, 2)}, Syria ${sgn(pooledEff('fav_syria', 'Any passage vs control').est, 2)}. Hearing <i>any</i> passage lowers ratings of several countries by a similar amount, which is why the Israel-relative outcome is the better test of an Israel-specific effect.` }));
+
+  // ---- distributions by arm
+  const sD = H('section', {}, [H('h3', { class: 'sh' }, ['The answers behind the averages', H('small', {}, 'Response distributions in each arm.')])]);
+  const cD = H('div', { class: 'card' }); sD.appendChild(cD); const dc = H('div', { class: 'ctrls' }), dp = H('div', { class: 'pills' }); dc.appendChild(ctrl('Item', dp)); cD.appendChild(dc); const dh = H('div'); cD.appendChild(dh);
+  const DOPTS = [['sympathy', 'Sympathy'], ['fav', 'Israel favorability'], ['similar', 'Similarity'], ['usa_ally', 'US a good ally']];
+  const drawD = () => { pills(dp, DOPTS, expDist, v => { expDist = v; drawD(); });
+    let levels, colors, rows;
+    if (expDist === 'fav') { const b = DATA.desc.fav_bins.find(x => x.country === 'Israel'); levels = b.levels; colors = ['var(--seq5)', 'var(--seq3)', 'var(--seq2)', 'var(--seq1)', 'var(--na)']; rows = b.rows; }
+    else { const d = DIST[expDist]; levels = d.levels; rows = d.rows; colors = expDist === 'sympathy' ? POL5.concat(DKC) : expDist === 'similar' ? SEQ5.concat(DKC) : ['var(--a2)', 'var(--a1)', 'var(--mid)', 'var(--g1)', 'var(--g2)'].concat(DKC); }
+    stack(dh, rows.map(r => ({ label: r.group === 'All' ? 'All respondents' : ARMLAB[r.group] ? r.group + ' passage' : r.group, n: r.n, pct: r.pct })).map(r => r.label === 'Control passage' ? Object.assign(r, { label: 'Control (no passage)' }) : r), levels, colors, { labelW: 160 }); };
+  drawD(); el.appendChild(sD);
+
+  // ---- strategy vs solidarity
+  const sS = H('section', {}, [H('h3', { class: 'sh' }, ['Strategy versus solidarity, head to head', H('small', {}, 'On orientation outcomes the strategic passage is expected to push toward Israel and the solidarity passages toward Palestinians, so equal strength means the two effects sum to zero. A positive sum: strategy moves attitudes more. A negative sum: solidarity does.')])]);
+  const cS = H('div', { class: 'card' }); sS.appendChild(cS); const sc = H('div', { class: 'ctrls' }), sp = H('div', { class: 'pills' }); sc.appendChild(ctrl('Outcome', sp)); cS.appendChild(sc); const sh_ = H('div'); cS.appendChild(sh_); const st_ = H('div'); cS.appendChild(st_);
+  const SY = [['orient', 'Orientation index'], ['sym_isr', 'Sympathy balance'], ['fav_isr', 'Israel favorability'], ['sh_pal', 'Pro-Palestinian share'], ['sh_isr', 'Pro-Israeli share'], ['fav_isr_any', 'Any warmth toward Israel'], ['fav_isr_rel', 'Israel vs other countries']];
+  const drawS = () => { pills(sp, SY, stratY, v => { stratY = v; drawS(); }); const rs = EXP.strategy.filter(r => r.y === stratY && r.model === expModel);
+    forest(sh_, rs.map(r => ({ label: r.contrast.replace(/ \(.*\)/, ''), est: r.esd, lo: r.lsd, hi: r.hsd, color: 'var(--accent)', fill: r.q < .10 ? 'full' : r.p < .05 ? 'light' : 'hollow', tip: `<b>${esc(r.contrast)}</b><br>${sgn(r.esd)} SD [${sgn(r.lsd)}, ${sgn(r.hsd)}]<br>${pe(r.p)}, ${qe(r.q)}` })), { labelW: 260, rightW: 160, xlabel: 'Sum (or difference) of arm effects, control-group SDs. Model: ' + (expModel === 'no' ? 'no controls' : 'with covariates') });
+    st_.innerHTML = ''; st_.appendChild(H('p', { class: 'note', html: 'The model follows the toggle in “Effect of each passage”. “Strategic vs both solidarity passages” compares the strategic effect with the average of the religious and suffering effects; the last row is religious minus suffering.' })); };
+  drawS(); el.appendChild(sS);
+
+  // ---- exposure / dose
+  const sX = H('section', {}, [H('h3', { class: 'sh' }, ['Was the dose big enough?', H('small', {}, 'Time on the passage screen, the manipulation check, and what happens among longer readers.')])]);
+  const cX = H('div', { class: 'card' }); sX.appendChild(cX);
+  cX.appendChild(table([{ h: 'Passage', f: r => r.arm }, { h: 'n', num: 1, f: r => r.n }, { h: 'Median seconds', num: 1, f: r => fmt(r.median, 1) }, { h: '25th–75th pct', num: 1, f: r => `${fmt(r.p25, 1)}–${fmt(r.p75, 1)}` }, { h: 'Under 3 s', num: 1, f: r => pc(r.under3 * 100) }, { h: 'Under 5 s', num: 1, f: r => pc(r.under5 * 100) }], q.exposure));
+  cX.appendChild(H('p', { class: 'note', html: `The three passages have very different lengths (the strategic one is about twice as long) but nearly identical median screen time (about 5 seconds), and ${pc(q.exposure.reduce((s, r) => s + r.under3 * r.n, 0) / q.exposure.reduce((s, r) => s + r.n, 0) * 100)} are under 3 seconds. Reading speed differs sharply by place: median ${q.exposure_by_gov.map(g => `${g.gov} ${fmt(g.median, 1)} s`).join(', ')}. The record is time on screen, not comprehension.` }));
+  const dcard = H('div', { class: 'card' }); sX.appendChild(dcard); const dcc = H('div', { class: 'ctrls' }), dpp = H('div', { class: 'pills' }); dcc.appendChild(ctrl('Outcome', dpp)); dcard.appendChild(dcc); dcard.appendChild(H('h4', {}, 'Effect among treated respondents with at least this much time on the passage (all controls kept)')); const dd_ = H('div'); dcard.appendChild(dd_);
+  const DY = [['orient', 'Orientation index'], ['fav_isr', 'Israel favorability'], ['similar', 'Similarity'], ['fav_isr_any', 'Any warmth toward Israel'], ['sh_pal_strong', 'Strongly pro-Palestinian'], ['sym_isr', 'Sympathy balance']];
+  const drawDose = () => { pills(dpp, DY, doseY, v => { doseY = v; drawDose(); }); const ss = TREATED.map(a => ({ name: ARMLAB[a].split(':')[0], color: ARMC[a], pts: EXP.dose.filter(r => r.y === doseY && r.arm === a).map(r => ({ x: r.min_sec, y: r.esd, lo: r.lsd, hi: r.hsd, n: r.n_kept })) }));
+    lines(dd_, ss, { xFmt: v => v === 0 ? 'All treated' : '≥ ' + v + ' s', xName: 'minimum seconds', ylabel: 'Effect, control SDs', xlabel: 'Minimum time on the passage screen', aria: 'Effect by minimum exposure' }); };
+  drawDose();
+  dcard.appendChild(H('p', { class: 'note warn', html: `Descriptive only. Who reads slowly is not random (it varies by place, interviewer and respondent), so these are not causal estimates. They suggest the average effects are diluted by brief exposure: perceived similarity rises with exposure time in all three arms, and the shared-persecution passage raises the “much more sympathetic to the Palestinians” share most among longer readers.` }));
+  dcard.appendChild(H('h4', { class: 'sh2' }, 'If only those with 3+ seconds actually received the passage (scaling the average effect)'));
+  dcard.appendChild(table([{ h: 'Outcome', f: r => OUT[r.y].short }, { h: 'Passage', f: r => r.arm }, { h: '3+ s share', num: 1, f: r => pc(r.rate * 100) }, { h: 'Average effect', num: 1, f: r => sgn(r.est, 3) }, { h: 'Scaled effect on those reached', num: 1, f: r => `${sgn(r.cace, 3)} [${sgn(r.cace_lo, 3)}, ${sgn(r.cace_hi, 3)}]` }], EXP.cace));
+  dcard.appendChild(H('p', { class: 'note', html: 'The scaling divides the average effect by the share who spent 3+ seconds. It assumes the passage has no effect on those who spent less (an exclusion restriction we cannot test) and is shown only to size the dilution.' }));
+  const ordm = EXP.order_main.find(r => r.y === 'similar');
+  dcard.appendChild(H('p', { class: 'note', html: `<b>Question order.</b> Similarity and sympathy were asked in random order. Asking similarity first lowers perceived similarity by ${fmt(Math.abs(ordm.effect_similarity_first), 2)} points (${pe(ordm.p)}) but does not change sympathy or the Israel rating. The passage effects on similarity do not differ by order.` }));
+  el.appendChild(sX);
+
+  // ---- non-response, bounds
+  const sN = H('section', {}, [H('h3', { class: 'sh' }, ['Differential non-response and Lee bounds', H('small', {}, 'Respondents in the passage arms were less likely to skip some items, which can bias effects on the scales.')])]);
+  const cN = H('div', { class: 'card' }); sN.appendChild(cN);
+  cN.appendChild(table([{ h: 'Item missing (%)', f: r => r.label }, { h: 'Control', num: 1, f: r => fmt(r.ctrl, 1) }, { h: 'Strategic', num: 1, f: r => fmt(r.Strategic, 1) }, { h: 'Religious', num: 1, f: r => fmt(r.Religious, 1) }, { h: 'Suffering', num: 1, f: r => fmt(r.Suffering, 1) }, { h: 'Joint p', num: 1, f: r => pf(r.p_joint) }, { h: 'Any passage vs control p', num: 1, f: r => pf(r.p_any_vs_ctrl) }], q.nonresponse));
+  cN.appendChild(H('h4', { class: 'sh2' }, 'Lee (2009) trimming bounds on the effect, control-group SDs'));
+  cN.appendChild(table([{ h: 'Outcome', f: r => OUT[r.y].short }, { h: 'Passage', f: r => r.arm }, { h: 'Effect (no controls)', num: 1, f: r => sgn(r.est / (eff(r.y, r.arm).cs), 3) }, { h: 'Lee lower–upper', num: 1, f: r => `${sgn(r.lo_sd, 3)} to ${sgn(r.hi_sd, 3)}` }, { h: 'With sampling error', num: 1, f: r => `${sgn(r.ci_lo_sd, 2)} to ${sgn(r.ci_hi_sd, 2)}` }, { h: 'Trimmed share', num: 1, f: r => pc(r.trim * 100, 1) }], EXP.lee));
+  cN.appendChild(H('p', { class: 'note', html: 'Trimming accounts for the possibility that the passage changed who answered. Bounds are narrow because the response-rate gaps are small (1–3 points); the conclusions on the scales are not sensitive to differential non-response.' }));
+  el.appendChild(sN);
+
+  // ---- robustness
+  const sB = H('section', {}, [H('h3', { class: 'sh' }, ['Robustness of the headline estimates', H('small', {}, 'Control-group SDs. Each cell is the estimate and p-value under a different specification.')])]);
+  const cB = H('div', { class: 'card' }); sB.appendChild(cB);
+  const SPECS = ['Baseline: no controls, HC2', 'Pre-specified covariates, HC2', 'Pre-specified covariates, clustered by sub-district (CR2)', 'All pre-treatment covariates incl. belonging', 'Index only where both items answered'];
+  const rrows = []; ['orient', 'sym_isr', 'fav_isr', 'similar'].forEach(y => TREATED.forEach(a => { const rec = { y, a, specs: {} }; EXP.robustness.filter(r => r.y === y && r.arm === a).forEach(r => rec.specs[r.spec] = r); rec.ri = EXP.ri.find(r => r.y === y && r.arm === a); rec.polr = EXP.polr.find(r => r.y === y && r.arm === a); rrows.push(rec); }));
+  cB.appendChild(table([{ h: 'Outcome', f: r => OUT[r.y].short }, { h: 'Passage', f: r => r.a }].concat(['No controls', 'Covariates', 'Clustered', 'All covariates', 'Both items']).map((h, i) => i < 2 ? h : { h, num: 1, f: r => { const s = r.specs[SPECS[i - 2]]; return s ? `${sgn(s.esd)} (p ${pf(s.p)})` : '–'; } }).concat([{ h: 'Randomization-inference p', num: 1, f: r => r.ri ? pf(r.ri.p_ri) : '–' }, { h: 'Ordered-logit OR (p)', num: 1, f: r => r.polr && r.polr.or ? `${fmt(r.polr.or, 2)} (${pf(r.polr.p_polr)})` : '–' }]), rrows));
+  cB.appendChild(H('p', { class: 'note', html: 'Results do not depend on the covariate set, on clustering at the sub-district level, on how the index handles partial answers, or on the estimator. The index is skewed because many respondents sit at the floor of both items; randomization-inference and ordered-logit p-values agree with the OLS ones.' }));
+  el.appendChild(sB);
+}
+/* ============================ FOR WHOM ============================ */
+const HET_Y = [['orient', 'Orientation index'], ['sym_isr', 'Sympathy balance'], ['fav_isr', 'Israel favorability'], ['similar', 'Similarity'], ['sh_pal_strong', 'Strongly pro-Palestinian'], ['fav_isr_any', 'Any warmth toward Israel']];
+let hetArm = 'All passages', hetMod = 'm_anfal', hetSubY = 'orient';
+function renderHet() {
+  const el = $('#p-het'); el.innerHTML = '';
+  const T = DATA.het.tests, joint = T.filter(t => t.arm === 'All passages');
+  const flagged = joint.filter(t => t.q < .10), p05 = joint.filter(t => t.p < .05);
+  const s1 = H('section', {}, [H('h2', { class: 'sh' }, ['For whom do the passages work?', H('small', {}, 'Heterogeneity of passage effects across 26 characteristics and 2 design variables, for six outcomes. Method as in the other projects: outcome ~ passage × characteristic (OLS, HC2), joint Wald test of every interaction, Benjamini–Hochberg q within outcome, flagged at q < .10; a category enters only if every arm has at least 20 respondents in it.')])]);
+  s1.appendChild(H('p', { class: 'lead', html: `<b>No characteristic reliably changes how respondents react to the passages.</b> Of ${joint.length} joint tests, ${flagged.length} pass q &lt; .10 and ${p05.length} reach p &lt; .05 (about ${fmt(joint.length * .05, 0)} would by chance if tests were independent; they are not, because the outcomes and many characteristics are correlated). Permuting the arm labels gives p &lt; .05 in ${pc(DATA.het.calib[0].share_p05 * 100, 1)} of joint tests and p &lt; .10 in ${pc(DATA.het.calib[0].share_p10 * 100, 1)}, so the test is if anything slightly liberal rather than conservative. The three pre-specified interactions (Anfal harm × suffering passage, prayer × religious passage, threat/trust/US ally × strategic passage) are all null (table below). The evidence is of homogeneity, within what 400 respondents per arm can detect: subgroup interactions of about 0.3 SD or more.` }));
+  const c = H('div', { class: 'card' }); s1.appendChild(c); const cc = H('div', { class: 'ctrls' }), ap = H('div', { class: 'pills' }); cc.appendChild(ctrl('Test', ap)); c.appendChild(cc);
+  c.appendChild(H('div', { class: 'lgd', html: `<div class="li"><span class="sw" style="background:var(--heat2)"></span>q &lt; .10</div><div class="li"><span class="sw" style="background:var(--heat1)"></span>p &lt; .05 only</div><div class="li">Numbers are unadjusted p-values. Click a row for its subgroup effects.</div>` }));
+  const hm = H('div', { style: 'overflow-x:auto' }); c.appendChild(hm);
+  const drawH = () => { pills(ap, [['All passages', 'All three passages jointly'], ['Strategic', 'Strategic only'], ['Religious', 'Religious only'], ['Suffering', 'Suffering only']], hetArm, v => { hetArm = v; drawH(); });
+    const t = H('table', { class: 'heat' }); const hr = H('tr', {}, [H('th', { class: 'rl' }, 'Characteristic')]); HET_Y.forEach(y => hr.appendChild(H('th', {}, OUT[y[0]].short))); t.appendChild(hr);
+    const groups = {}; DATA.meta.explorer_mods.forEach(m => { (groups[m.account] = groups[m.account] || []).push(m); });
+    Object.keys(groups).forEach(g => { t.appendChild(H('tr', {}, [H('td', { class: 'rl', colspan: HET_Y.length + 1, style: 'font-size:10px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.06em;cursor:default;padding-top:8px' }, g)]));
+      groups[g].forEach(m => { const tr = H('tr', { class: m.key === hetMod ? 'sel' : '' }); const lab = H('td', { class: 'rl' }, m.label + (MODS[m.key] && MODS[m.key].timing === 'post' ? ' ᵖ' : '')); lab.onclick = () => { hetMod = m.key; drawH(); drawSub(); }; tr.appendChild(lab);
+        HET_Y.forEach(y => { const r = T.find(x => x.y === y[0] && x.mod === m.key && x.arm === hetArm); const td = H('td', { class: r && r.p != null ? (r.q < .10 ? 's' : r.p < .05 ? 'm' : '') : 'na' }, r && r.p != null ? pf(r.p) : '–'); if (r && r.p != null) tip(td, `<b>${esc(m.label)}</b><br>${esc(OUT[y[0]].label)}<br>${esc(hetArm)}: χ²(${r.df}) = ${fmt(r.stat, 2)}<br>${pe(r.p)}, ${qe(r.q)}<br>n = ${r.n}`); tr.appendChild(td); }); t.appendChild(tr); }); });
+    hm.innerHTML = ''; hm.appendChild(t); };
+  drawH(); s1.appendChild(H('p', { class: 'note', html: `ᵖ = asked after the passage (family harm, US-ally item, Iran-war items); validity of these as moderators rests on the passages not moving them (see The experiment). Single-arm tests (Strategic only, etc.) are corrected within outcome and arm.` }));
+  el.appendChild(s1);
+
+  // ---- subgroup panel
+  const s2 = H('section', {}, [H('h3', { class: 'sh' }, 'Effects inside each subgroup')]); const c2 = H('div', { class: 'card' }); s2.appendChild(c2);
+  const cc2 = H('div', { class: 'ctrls' }), yp = H('div', { class: 'pills' }); cc2.appendChild(ctrl('Outcome', yp)); cc2.appendChild(ctrl('Characteristic', sel(DATA.meta.explorer_mods.map(m => [m.key, m.label]), hetMod, v => { hetMod = v; drawH(); drawSub(); }))); c2.appendChild(cc2);
+  const sh = H('div'); c2.appendChild(sh); const st = H('div'); c2.appendChild(st);
+  function drawSub() { pills(yp, HET_Y, hetSubY, v => { hetSubY = v; drawSub(); }); const sg = DATA.het.subgroup.filter(r => r.y === hetSubY && r.mod === hetMod); const rows = []; const lv = [...new Set(sg.map(r => r.level))];
+    lv.forEach(l => { rows.push({ head: `${l}  (n = ${sg.find(r => r.level === l).nl})` }); TREATED.forEach(a => { const r = sg.find(x => x.level === l && x.arm === a); if (r) rows.push({ label: ARMLAB[a].split(':')[0], est: r.esd, lo: r.lo * (r.est ? r.esd / r.est : 1), hi: r.hi * (r.est ? r.esd / r.est : 1), color: ARMC[a], fill: r.p < .05 ? 'light' : 'hollow', tip: `<b>${esc(l)}</b> · ${esc(a)}<br>${sgn(r.est, 3)} raw [${sgn(r.lo, 3)}, ${sgn(r.hi, 3)}]<br>${pe(r.p)} (unadjusted)<br>control mean in subgroup ${fmt(r.cm, 3)}` }); }); });
+    if (!rows.length) { sh.innerHTML = '<p class="note">Too few respondents per arm in each category for this characteristic.</p>'; st.innerHTML = ''; return; }
+    forest(sh, rows, { labelW: 200, rightW: 150, band: 0.2, xlabel: 'Effect vs control within the subgroup (SD of the subgroup’s control group, approx.)', valFmt: v => sgn(v) });
+    const t = T.filter(x => x.y === hetSubY && x.mod === hetMod); st.innerHTML = '';
+    st.appendChild(H('p', { class: 'note', html: `Joint interaction test for this characteristic and outcome: ` + t.map(x => `${x.arm === 'All passages' ? 'all passages' : x.arm} ${pe(x.p)} (${qe(x.q)})`).join('; ') + `. Subgroup estimates are unadjusted and not corrected for multiplicity; ◐ marks p &lt; .05 within a subgroup.` })); }
+  drawSub(); el.appendChild(s2);
+
+  // ---- targeted
+  const s3 = H('section', {}, [H('h3', { class: 'sh' }, ['The pre-specified interactions', H('small', {}, 'E6–E8 in 00_expectations.md, written before any effect was estimated.')])]);
+  const c3 = H('div', { class: 'card' }); s3.appendChild(c3);
+  c3.appendChild(table([{ h: 'ID', f: r => r.id }, { h: 'Test', f: r => r.label }, { h: 'Outcome', f: r => OUT[r.y].short }, { h: 'Expected', f: r => r.expected }, { h: 'Interaction terms (scale points)', f: r => `${r.terms}: ${r.diff}` }, { h: 'p', num: 1, f: r => pf(r.p) }, { h: 'q (within ID)', num: 1, f: r => pf(r.q) }], DATA.het.targeted));
+  c3.appendChild(H('p', { class: 'note', html: 'Interactions are the difference in the passage effect between the listed category and the first (reference) category of the characteristic, in raw outcome units. A negative interaction for the suffering and religious passages on the orientation index would mean a stronger pro-Palestinian shift in the group expected to be more responsive.' }));
+  el.appendChild(s3);
+}
+
+/* ============================ VERDICTS ============================ */
+let verAcct = 'all';
+function renderVerdict() {
+  const el = $('#p-verdict'); el.innerHTML = '';
+  const SC = DATA.scorecard; const vk = v => v.replace(/\s/g, '');
+  const count = v => SC.filter(s => s.verdict === v).length;
+  const sec = H('section', {}, [H('h2', { class: 'sh' }, ['Do solidarity or strategic considerations explain Kurdish attitudes?', H('small', {}, 'Each expectation written before analysis (00_expectations.md), with the estimate, its p-value and BH q, and a verdict assigned by a fixed rule.')])]);
+  const eS = eff('orient', 'Strategic'), eR = eff('orient', 'Religious'), eU = eff('orient', 'Suffering');
+  const st1 = EXP.strategy.find(r => r.y === 'orient' && r.model === 'no' && r.contrast.startsWith('Strategic vs Suffering')), st2 = EXP.strategy.find(r => r.y === 'orient' && r.model === 'no' && r.contrast.startsWith('Strategic vs Religious'));
+  const rel = ['fav_isr_rel', 'orient', 'similar'].map(y => [y, solShare(y) * 100, stratShare(y) * 100]);
+  const box = (c, h, items) => H('div', { class: 'verdict-box', style: `border-left-color:${c}` }, [H('h4', {}, h), H('ul', { html: items.map(i => `<li>${i}</li>`).join('') })]);
+  sec.appendChild(box('var(--c-strat)', 'As persuasion: neither one wins, because neither moves opinion', [
+    `Strategic passage on the orientation index: ${sgn(eS.esd)} SD [${sgn(eS.lsd)}, ${sgn(eS.hsd)}]. Shared persecution: ${sgn(eU.esd)} [${sgn(eU.lsd)}, ${sgn(eU.hsd)}]. Religious: ${sgn(eR.esd)} [${sgn(eR.lsd)}, ${sgn(eR.hsd)}].`,
+    `Strategy plus suffering sums to ${sgn(st1.esd)} SD (${pe(st1.p)}); strategy plus religion ${sgn(st2.esd)} (${pe(st2.p)}). A sum near zero would mean equal strength, but with effects this small it only says the data cannot separate the accounts.`,
+    `Two things limit what this test can say: floors (74% rate Israel 0), and brief exposure (${pc(100 - DATA.quality.compliance_share * 100)} under 3 seconds; the similarity manipulation check did not move). A stronger or more immersive treatment is needed before concluding that attitudes cannot be moved.`]));
+  sec.appendChild(box('var(--c-suff)', 'As correlates: close to a draw, with a split by what is being explained', [
+    `Share of explained variance, solidarity blocks vs the strategic block (points of R²): orientation index ${fmt(rel[1][1], 1)} vs ${fmt(rel[1][2], 1)}; Israel relative to other countries ${fmt(rel[0][1], 1)} vs ${fmt(rel[0][2], 1)}; perceived Kurd–Palestinian similarity ${fmt(rel[2][1], 1)} vs ${fmt(rel[2][2], 1)}. Strategy carries more of the Israel-specific attitude, solidarity-related traits more of perceived similarity, but intervals overlap.`,
+    `The solidarity variables relate to <b>identification</b> (similarity: prayer ${sgn(coef('similar', 'm_prayer', 'several').est)} SD, Arabization harm ${sgn(coef('similar', 'm_arab', 'harmed').est)}) rather than to a pro-Palestinian stance. The strategic variable that matters is not about Arabs or Iran but about the US: thinking it a good ally goes with warmth toward Israel (${sgn(coef('orient', 'm_usaally', 'is a good ally').est)} SD on the index).`]));
+  sec.appendChild(box('var(--c-relig)', 'When might strategy or solidarity matter? Hints, not findings', [
+    `Education and the US-ally belief point to an <b>alliance-oriented, outward-looking</b> segment (more educated, sees the US as an ally) that is warmer toward Israel; strong Kurdish identity points the other way. Hardship from the Iran war shows no reliable association.`,
+    `Family harm from Arabization goes with a modest lean toward Israel and, more weakly, with seeing Palestinians as similar: harm does not translate into pro-Palestinian solidarity here, and the enemy-of-my-enemy pattern is weak.`,
+    `No characteristic reliably switches the passage effects on or off (For whom), so we cannot name the conditions under which one frame beats the other.`]));
+  el.appendChild(sec);
+
+  const s2 = H('section', {}, [H('h3', { class: 'sh' }, 'Scorecard')]); const tally = H('div', { class: 'lgd', html: ['Supported', 'Opposite', 'Suggestive', 'Association found', 'Not detected'].map(v => `<div class="li"><span class="chip ${vk(v).replace('found', '')}">${v}</span> ${count(v)}</div>`).join('') });
+  s2.appendChild(tally); const c = H('div', { class: 'card' }); s2.appendChild(c); const cc = H('div', { class: 'ctrls' }), ap = H('div', { class: 'pills' }); cc.appendChild(ctrl('Account', ap)); c.appendChild(cc); const th = H('div'); c.appendChild(th);
+  const accts = ['all', ...[...new Set(SC.map(s => s.account))]];
+  const draw = () => { pills(ap, accts.map(a => [a, a === 'all' ? 'All' : a]), verAcct, v => { verAcct = v; draw(); });
+    th.innerHTML = ''; th.appendChild(table([{ h: 'ID', f: r => r.id }, { h: 'Expectation', f: r => r.claim }, { h: 'Predicted', f: r => r.prediction }, { h: 'Estimate', f: r => r.estimate }, { h: 'p', num: 1, f: r => pf(r.p) }, { h: 'q', num: 1, f: r => pf(r.q) }, { h: 'Verdict', f: r => `<span class="chip ${vk(r.verdict).replace('found', '')}">${r.verdict}</span>`, html: true }, { h: 'Note', f: r => r.note }], SC.filter(s => verAcct === 'all' || s.account === verAcct))); };
+  draw();
+  s2.appendChild(H('p', { class: 'note', html: `<b>Verdict rule.</b> Supported: predicted sign and BH q &lt; .10 within the hypothesis family. Opposite: reverse sign and q &lt; .10. Suggestive: predicted sign, p &lt; .05, q ≥ .10. Association found: used for the two correlates with no pre-registered direction (Anfal and Arabization harm). Not detected: anything else; the 95% interval says which sizes are ruled out. Estimates for E1–E5 are in control-group SDs on the orientation index (no controls); E9–E11 are adjusted associations in control-group SDs.` }));
+  el.appendChild(s2);
+}
+
+/* ============================ EXPLORER ============================ */
+let exY = 'fav_isr', exSplit = 'm_gov', exSample = 'all', exMode = 'level', exArm = 'Strategic';
+function renderExplore() {
+  const el = $('#p-explore'); el.innerHTML = '';
+  const sec = H('section', {}, [H('h2', { class: 'sh' }, ['Explorer', H('small', {}, 'Cut any outcome by any characteristic, overall or within one arm, or compute the effect of a passage inside each subgroup. Exploratory: unadjusted, unclustered 95% intervals, no multiplicity correction. Use the heterogeneity tests for inference.')])]);
+  const card = H('div', { class: 'card' }); sec.appendChild(card);
+  const cc = H('div', { class: 'ctrls' }); card.appendChild(cc);
+  const yOpts = Object.keys(R).filter(k => OUT[k]).map(k => [k, OUT[k].label]);
+  const sOpts = [['none', 'No split']].concat(DATA.meta.explorer_mods.map(m => [m.key, m.label]));
+  const sp = H('div', { class: 'pills' }), mp = H('div', { class: 'pills' }), ap = H('div', { class: 'pills' });
+  cc.appendChild(ctrl('Outcome', sel(yOpts, exY, v => { exY = v; draw(); }))); cc.appendChild(ctrl('Split by', sel(sOpts, exSplit, v => { exSplit = v; draw(); }))); cc.appendChild(ctrl('Respondents', sp)); cc.appendChild(ctrl('Show', mp)); const armCtrl = ctrl('Passage', ap); cc.appendChild(armCtrl);
+  const out = H('div'); card.appendChild(out); const tbl = H('div'); card.appendChild(tbl); const dl = H('button', { class: 'btn', type: 'button', style: 'margin-top:10px' }, 'Download this table (CSV)'); card.appendChild(dl);
+  let csv = '';
+  dl.onclick = () => { const b = new Blob([csv], { type: 'text/csv' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `explorer_${exY}_by_${exSplit}_${exMode}.csv`; a.click(); };
+  function draw() {
+    pills(sp, [['all', 'Everyone'], ['Control', 'Control only'], ['Strategic', 'Strategic only'], ['Religious', 'Religious only'], ['Suffering', 'Suffering only']], exSample, v => { exSample = v; draw(); });
+    pills(mp, [['level', 'Group averages'], ['effect', 'Passage effect vs control']], exMode, v => { exMode = v; draw(); });
+    armCtrl.style.display = exMode === 'effect' ? '' : 'none'; sp.parentElement.style.display = exMode === 'effect' ? 'none' : '';
+    pills(ap, TREATED.map(a => [a, a]), exArm, v => { exArm = v; draw(); });
+    const o = OUT[exY], isShare = o.scale === 'share', k = v => v == null ? null : isShare ? v * 100 : v, unit = isShare ? ' (%)' : '';
+    const armCode = a => ARMS.indexOf(a); const sampleOk = i => exSample === 'all' || R.arm[i] === armCode(exSample);
+    const groups = exSplit === 'none' ? [['All', i => true]] : [['All respondents', i => true]].concat(EXM[exSplit].levels.map((l, j) => [l, i => R[exSplit][i] === j]));
+    const rowsT = []; csv = '';
+    if (exMode === 'level') {
+      const items = groups.map(([l, f]) => { const idx = indices(i => sampleOk(i) && f(i)); const s = stats(pick(exY, idx)); rowsT.push({ g: l, n: s.n, m: s.m, lo: s.lo, hi: s.hi }); return { label: l, m: k(s.m), lo: k(s.lo), hi: k(s.hi), n: s.n, color: l.startsWith('All') ? 'var(--ink2)' : 'var(--accent)' }; }).filter(it => it.n >= 1);
+      bars(out, items, { labelW: 280, xlabel: o.label + unit, valFmt: v => fmt(v, isShare ? 1 : 2), min: isShare ? 0 : undefined });
+      tbl.innerHTML = ''; tbl.appendChild(details('Show as a table', table([{ h: 'Group', f: r => r.g }, { h: 'n', num: 1, f: r => r.n }, { h: isShare ? 'Share (%)' : 'Mean', num: 1, f: r => fmt(k(r.m), isShare ? 1 : 3) }, { h: '95% CI', num: 1, f: r => r.lo == null ? '–' : `[${fmt(k(r.lo), isShare ? 1 : 3)}, ${fmt(k(r.hi), isShare ? 1 : 3)}]` }], rowsT)));
+      csv = 'group,n,mean_or_share,lo,hi\n' + rowsT.map(r => [JSON.stringify(r.g), r.n, r.m, r.lo, r.hi].join(',')).join('\n');
+    } else {
+      const items = []; groups.forEach(([l, f]) => { const ia = indices(i => R.arm[i] === armCode(exArm) && f(i)), ic = indices(i => R.arm[i] === 0 && f(i)); const d = diffStats(pick(exY, ia), pick(exY, ic));
+        if (d) { items.push({ label: `${l}  (n ${d.nA} / ${d.nB})`, est: k(d.d), lo: k(d.lo), hi: k(d.hi), color: ARMC[exArm], fill: d.p < .05 ? 'light' : 'hollow', tip: `<b>${esc(l)}</b><br>${esc(exArm)} mean ${fmt(k(d.mA), 3)} vs control ${fmt(k(d.mB), 3)}<br>difference ${sgn(k(d.d), 3)}, ${pe(d.p)} (unadjusted)` }); rowsT.push({ g: l, nA: d.nA, nB: d.nB, mA: d.mA, mB: d.mB, d: d.d, lo: d.lo, hi: d.hi, p: d.p }); } });
+      forest(out, items, { labelW: 280, rightW: 170, xlabel: `Difference, ${exArm} minus control${unit}`, valFmt: v => sgn(v, isShare ? 1 : 2) });
+      tbl.innerHTML = ''; tbl.appendChild(details('Show as a table', table([{ h: 'Group', f: r => r.g }, { h: 'n passage', num: 1, f: r => r.nA }, { h: 'n control', num: 1, f: r => r.nB }, { h: 'Passage mean', num: 1, f: r => fmt(k(r.mA), 3) }, { h: 'Control mean', num: 1, f: r => fmt(k(r.mB), 3) }, { h: 'Difference', num: 1, f: r => sgn(k(r.d), 3) }, { h: '95% CI', num: 1, f: r => `[${sgn(k(r.lo), 3)}, ${sgn(k(r.hi), 3)}]` }, { h: 'p', num: 1, f: r => pf(r.p) }], rowsT)));
+      csv = 'group,n_passage,n_control,mean_passage,mean_control,difference,lo,hi,p\n' + rowsT.map(r => [JSON.stringify(r.g), r.nA, r.nB, r.mA, r.mB, r.d, r.lo, r.hi, r.p].join(',')).join('\n');
+    }
+  }
+  draw();
+  sec.appendChild(H('p', { class: 'note', html: `Outcome definitions: ${esc(OUT[exY] ? OUT[exY].dir : '')} Shares are percentages of respondents with a valid answer unless the outcome is a share of all respondents (sympathy shares).` }));
+  sec.querySelector('.note').id = 'exnote'; el.appendChild(sec);
+}
+
+/* ============================ DATA & METHODS ============================ */
+function renderMethod() {
+  const el = $('#p-method'); el.innerHTML = ''; const q = DATA.quality;
+  const s1 = H('section', {}, [H('h2', { class: 'sh' }, ['Data and methods', H('small', {}, 'What was analysed, the choices made, and where the analysis departs from the pre-analysis plan.')])]);
+  s1.appendChild(H('div', { class: 'card', html: `<h4>Data</h4><p class="txt">Duke KRG Survey 2026, Module 6 analysis subset: <b>${N} completed face-to-face interviews</b> (CAPI) in Erbil (${DATA.meta.gov_n.Erbil}), Duhok (${DATA.meta.gov_n.Duhok}) and Sulaymaniyah (${DATA.meta.gov_n.Sulaymaniyah}), interviewed ${DATA.meta.fieldwork.from} to ${DATA.meta.fieldwork.to}, 52 variables. Interviews were conducted in Sorani or Kurmanji. The sample is unweighted: the file contains no survey weights, no gender and no interviewer ID, so population statements are not made and clustering uses the sub-district (35 clusters). Questionnaire order was identification, background, identity, threat, the Israel–Palestine module (randomized passage, then outcomes) and finally violence exposure.</p>` }));
+  const dec = [
+    ['Missing codes', '−777 / −888 / −999 become missing. Sympathy shares count don’t know and no answer as their own category so every respondent is kept; scale outcomes drop them. Differential non-response is tested by arm and bounded (Lee).'],
+    ['Direction', 'Sympathy balance = s6_sympathy − 3 (−2 much more Palestinian … +2 much more Israeli). This is the codebook direction, the reverse of the “pro-Palestinian” scale in the earlier PDF report.'],
+    ['Orientation index', 'Mean of the control-standardized sympathy balance and Israel favorability (r = .56), re-standardized in control, so the control mean is 0 and SD 1. Computed when at least one item is answered; a both-items version is a robustness check.'],
+    ['Israel favorability floor', '74% rate Israel 0. Share outcomes (any warmth, 5 or higher) and Israel relative to the mean of the other four countries are reported alongside the 0–10 scale.'],
+    ['Treatment effects', 'Intention to treat. OLS with HC2 robust SEs; pre-specified covariates available here: age, education, prayer, Kurdish identity, political interest, family Anfal harm, governorate (missing values: mean plus indicator, or own level). Robustness: sub-district clustering (CR2), all pre-treatment covariates, randomization inference, ordered logit.'],
+    ['Multiplicity', 'Benjamini–Hochberg within defined outcome families (primary index; components; mechanism; sympathy shares; Israel rating cuts; spillovers). Flag threshold q < .10.'],
+    ['Heterogeneity', 'outcome ~ arm × characteristic, joint robust Wald test of all interactions, BH across characteristics within outcome; a category enters only if every arm has ≥ 20 respondents. Characteristics asked after the passage are used only after testing that the arms do not move them.'],
+    ['Correlates', 'All characteristics entered jointly, outcomes in control-group SDs, SEs clustered on sub-district (CR2). Block importance is the Shapley (LMG) decomposition of R² across eight blocks of characteristics, with standard errors from a sub-district cluster bootstrap (150 draws). Out-of-sample R² uses 10-fold cross-validation.'],
+    ['Equivalence', 'Two one-sided tests against ±0.20 control SDs: p < .05 means the effect is statistically smaller than that.']];
+  s1.appendChild(H('div', { class: 'card' }, [H('h4', {}, 'Analysis decisions'), table([{ h: 'Topic', f: r => r[0] }, { h: 'Decision', f: r => r[1] }], dec)]));
+  const dev = ['The launched experiment is a four-arm single-passage design (strategic, religious, suffering, control). The conjoint, the Baathist enemy-of-enemy arm, the genocide / statehood / “closer relationship” items, Islamist-party moderators (23 respondents) and gender are not in this file, so hypotheses H1–H7, H9–H11 and H13 are not tested. They are re-mapped to the arms that exist (00_expectations.md).',
+    'The primary outcome is the two-item orientation index, not the four-item Pro-Palestine Index.',
+    'Anfal harm (Module 7) was asked after the passage, not before as the plan intended. The passages do not change it, so it is used as a moderator with that caveat.',
+    'The observational sample: the plan names the control arm. Both the control-only and all-respondent (passage fixed effects) estimates are shown, with the control-only version labelled as the pre-registered one.',
+    'Anfal village-level linkage is not possible: the questionnaire does not record the village of residence during Anfal.'];
+  s1.appendChild(H('div', { class: 'card' }, [H('h4', {}, 'Departures from the pre-analysis plan'), H('ul', { class: 'txt', style: 'margin-left:18px', html: dev.map(d => `<li>${esc(d)}</li>`).join('') })]));
+  const lim = ['<b>Floors.</b> Most respondents are at the extreme on both Israel items, so effects toward Israel have little room.',
+    '<b>Social desirability.</b> Face-to-face interviews on Israel, in a setting where the topic is legally and socially fraught, can understate pro-Israeli views. The higher Israel rating among those who skipped the sympathy item is consistent with that, and the pro-Israeli share is reported as a range.',
+    '<b>Exposure.</b> Median 4.8 seconds on the passage screen, 22% under 3 seconds, and large differences by place. The manipulation check (similarity) did not move on average.',
+    '<b>No weights, gender or interviewer IDs.</b> No interviewer effects can be estimated; place differences in reading time may reflect interviewers.',
+    '<b>Palestinians are measured only relatively</b> (sympathy vs Israelis) and through similarity; there is no favorability rating for Palestine, Hamas or Palestinians.',
+    '<b>Association is not cause.</b> The correlates tab is descriptive; several characteristics (family harm, the US-ally item, Iran-war hardship) are asked after the passage.'];
+  s1.appendChild(H('div', { class: 'card' }, [H('h4', {}, 'Limits'), H('ul', { class: 'txt', style: 'margin-left:18px', html: lim.map(d => `<li>${d}</li>`).join('') })]));
+  el.appendChild(s1);
+
+  const s2 = H('section', {}, [H('h3', { class: 'sh' }, 'Data quality checks')]); const c2 = H('div', { class: 'card' }); s2.appendChild(c2);
+  c2.appendChild(H('ul', { class: 'txt', style: 'margin-left:18px', html: [
+    `Assignment frequencies are consistent with equal allocation (${pe(q.arm_gof_p)}); question order was balanced across arms (${pe(q.order_balance_p)}); ${q.missing_order_ids} respondents have no recorded question order.`,
+    `Module 6 duration: median ${fmt(q.short_modules.median_dur, 0)} seconds; ${q.short_modules.under30} interviews have a module shorter than 30 seconds and ${q.short_modules.neg_dur} have a negative recorded duration (timestamp errors). None are excluded.`,
+    `Interviews per day ranged from 15 to 160; the share assigned to a passage was stable across days.`,
+    `Reading time by place: ` + q.exposure_by_gov.map(g => `${g.gov} median ${fmt(g.median, 1)} s (${pc(g.under3 * 100)} under 3 s)`).join('; ') + '.',
+    `Fastest sub-districts (15+ treated): ` + q.exposure_by_subdist.slice(0, 4).map(g => `${g.subdist} (${pc(g.under3 * 100)} under 3 s)`).join('; ') + '.'].map(t => `<li>${t}</li>`).join('') }));
+  c2.appendChild(H('h4', { class: 'sh2' }, 'Sample composition (unweighted)'));
+  const samp = DATA.desc.sample; const grp = {}; samp.forEach(s => (grp[s.label] = grp[s.label] || []).push(s));
+  const rows = []; Object.keys(grp).forEach(g => { rows.push({ _grp: `${g}  (${grp[g][0].timing === 'post' ? 'asked after the passage; ' : ''}${grp[g][0].missing} missing)` }); grp[g].forEach(s => rows.push(s)); });
+  c2.appendChild(details('Show sample composition', table([{ h: 'Category', f: r => r.level }, { h: 'n', num: 1, f: r => r.n }, { h: '%', num: 1, f: r => fmt(r.pct, 1) }], rows)));
+  el.appendChild(s2);
+
+  const s3 = H('section', {}, [H('h3', { class: 'sh' }, 'Reproduce it')]);
+  s3.appendChild(H('div', { class: 'card', html: `<p class="txt">All code is in <code>Analysis/</code> next to the survey file. Run from that folder with Rscript in this order: <code>00_prepare.R</code> (recoding), <code>01_randomization_and_quality.R</code>, <code>02_treatment_effects.R</code>, <code>03_heterogeneity.R</code>, <code>04_correlates.R</code>, <code>05_descriptives.R</code>, <code>06_scorecard.R</code>, <code>07_dashboard_data.R</code> (writes <code>dashboard_data.json</code> and injects it into this file). <code>lib.R</code> holds the shared estimators, <code>00_expectations.md</code> records the expectations and outcome definitions written before any effect was estimated, and <code>FINDINGS.md</code> summarises the results.</p>` }));
+  s3.appendChild(H('h4', { class: 'sh2' }, 'Variables in the file'));
+  s3.appendChild(details('Show the 52 variables', table([{ h: 'Variable', f: r => r.var }, { h: 'Label', f: r => r.label }, { h: 'Valid answers', num: 1, f: r => r.n_valid }, { h: 'Missing codes', num: 1, f: r => r.n_missing_code }, { h: 'Not asked / blank', num: 1, f: r => r.n_blank }], DATA.codebook)));
+  el.appendChild(s3);
+}
+
+/* ============================ tabs and init ============================ */
+const TABS = [['story', 'The story', renderStory], ['stand', 'Where Kurds stand', renderStand], ['cor', 'What goes with attitudes', renderCor], ['exp', 'The experiment', renderExp], ['het', 'For whom', renderHet], ['verdict', 'Verdicts', renderVerdict], ['explore', 'Explorer', renderExplore], ['method', 'Data & methods', renderMethod]].filter(t => DATA.resp || t[0] !== 'explore');
+const rendered = {}; let cur = null;
+function showTab(id, keepScroll) {
+  if (!TABS.find(t => t[0] === id)) id = 'story'; cur = id;
+  $$('.ntab').forEach(b => b.classList.toggle('on', b.dataset.tab === id)); $$('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  if (!rendered[id]) { const t = TABS.find(t => t[0] === id); try { t[2](); rendered[id] = true; } catch (e) { $('#p-' + id).innerHTML = '<p class="note warn">This section failed to render: ' + esc(e.message) + '</p>'; console.error(e); } }
+  history.replaceState(null, '', '#' + id); if (!keepScroll) window.scrollTo(0, 0);
+}
+(function init() {
+  const nav = $('#nav'); TABS.forEach(t => { const b = H('button', { class: 'ntab', type: 'button', 'data-tab': t[0] }, t[1]); b.onclick = () => showTab(t[0]); nav.appendChild(b); });
+  $('#hsub').textContent = `Duke KRG Survey 2026 · ${N.toLocaleString()} face-to-face interviews in Erbil, Duhok and Sulaymaniyah · fieldwork ${DATA.meta.fieldwork.from} to ${DATA.meta.fieldwork.to} · four-arm randomized experiment · unweighted${DATA.resp ? '' : ' · aggregate results only (no respondent-level data)'}`;
+  $('#thm').onclick = () => { const r = document.documentElement; const dark = matchMedia('(prefers-color-scheme: dark)').matches; const curT = r.getAttribute('data-theme') || (dark ? 'dark' : 'light'); r.setAttribute('data-theme', curT === 'dark' ? 'light' : 'dark'); Object.keys(rendered).forEach(k => delete rendered[k]); showTab(cur, true); };
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { const keep = cur; delete rendered[keep]; showTab(keep, true); }, 250); });
+  showTab((location.hash || '#story').slice(1));
+})();
+
+</script>
+</body>
+</html>
